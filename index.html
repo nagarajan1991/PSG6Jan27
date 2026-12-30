@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Introduction to anti-financial crime</title>
+<meta name="claude:search" content="A one-page beginner talk for college students in India on anti-financial crime: what banks do behind the scenes, sanctions, regulators, customer and transaction screening, the technology and cloud setup, AI agents that close alerts, and the biggest fines. Presenters scroll it on a shared screen, use live name and payment screening labs, and open real OpenSanctions searches. Styled like a survey map in deep green, ivory and gold. Also: AML, KYC and sanctions explainer, lecture page.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
+<style>
+:root{color-scheme:light dark;--sea:light-dark(#e8ede4,#17352b);--land:light-dark(#fbf9f3,#0e211b);--ink:light-dark(#16261f,#f1ecdf);--soft:light-dark(#54635b,#b3c0b6);--brown:light-dark(#2b6450,#8fb8a2);--key:light-dark(#1d4d3e,#8fb8a2);--hot:light-dark(#83641c,#dcc07a);--al:light-dark(#9c2f2a,#e0794f);--line:light-dark(#16261f2e,#f1ecdf2e);--deep:light-dark(#12362b,#081510);--chip:light-dark(#1d4d3e,#dcc07a);--chi:light-dark(#ecd9a3,#16261f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:60px;scroll-behavior:smooth}
+body{margin:0;background:var(--land);color:var(--ink);font:17px/1.55 Overpass,"Segoe UI",sans-serif;overflow-x:clip}
+section{padding:clamp(36px,5vw,72px) max(5vw,16px)}section>*{max-width:1240px;margin-inline:auto}
+.sea{background:var(--sea)}.deep{background:var(--deep);color:#f1ecdf;--ink:#f1ecdf;--soft:#b3c0b6;--hot:#dcc07a;--al:#e0794f;--brown:#8fb8a2;--line:#f1ecdf2e;--chip:#dcc07a;--chi:#16261f}.two>div+div,.quad,.chain .k{--chip:#dcc07a;--chi:#16261f}
+h1,h2,.big{font-family:"Source Serif 4",Georgia,serif}h1,h2{font-weight:600;line-height:1.08;text-wrap:balance;letter-spacing:-.015em}h2{font-size:clamp(32px,4.2vw,50px);margin-block:0 14px;max-width:1240px}
+h3{font-size:21px;line-height:1.2;font-weight:800;margin:0 0 6px}p{margin:0 0 12px;max-width:68ch}section>p{max-width:1240px}section>p>span{display:block;max-width:68ch}
+.g{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,var(--w,260px)),1fr));margin-top:30px}
+.big{font-size:clamp(38px,5vw,60px);font-weight:600;line-height:1;color:var(--hot);display:block;margin-bottom:8px}
+small,.s{font-size:14px;color:var(--soft);line-height:1.45}a{color:inherit}
+button,input{font:inherit;color:inherit}button{min-height:44px;padding:8px 14px;border:2px solid var(--ink);background:none;border-radius:4px;cursor:pointer;font-weight:600;line-height:1.2}button[aria-pressed=true]{background:var(--ink);color:light-dark(#fff,#0a2018)}.deep button[aria-pressed=true]{color:#16261f}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.ic{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--chip);flex:none}.ic svg{width:24px;height:24px;fill:none;stroke:var(--chi);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}b>.ic{display:grid;width:52px;height:52px;margin-bottom:12px}b>.ic svg{width:30px;height:30px}h3[data-ic]{display:flex;align-items:center;gap:12px;margin-bottom:10px}.two ul{list-style:none;padding:0!important}.two li[data-ic]{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+#top{padding:0;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);background:var(--sea);min-height:min(620px,86vh)}
+#top>div{margin:0;padding:clamp(28px,4vw,64px) clamp(16px,3vw,44px) clamp(28px,4vw,64px) max(5vw,16px);background:var(--land);display:flex;flex-direction:column;justify-content:center}
+h1{font-size:clamp(38px,5vw,60px);margin:0 0 18px}#top p{font-size:19px}
+#map{width:100%;height:100%;display:block;max-width:none;margin:0}
+#map text{font:800 23px Overpass,sans-serif;fill:var(--ink)}#map .t{font-weight:400;font-size:18px}
+#go{stroke-dasharray:14 10;animation:go 1.4s linear infinite}@keyframes go{to{stroke-dashoffset:-24}}
+@media(max-width:820px){#top{grid-template-columns:minmax(0,1fr);min-height:0}#map{height:auto}#map text{font-size:30px}#map .t{display:none}}
+</style>
+<section id="top">
+<div>
+<h1>Introduction to <span style="white-space:nowrap">Anti-Financial</span> Crime</h1>
+<p>How banks find criminals hiding among millions of honest customers and payments.</p>
+<p>No banking knowledge needed. We start with what you already know: deposits, withdrawals and loans.</p>
+</div>
+<svg id="map" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of a laundering route: crime, then placement, layering across several islands, and integration">
+<g style="fill:var(--land)"><path d="M-20 330C60 280 150 300 210 360C270 420 240 520 170 560C100 600 20 610-20 610Z"/><path d="M255 90C320 40 430 60 440 130C450 200 370 235 300 215C230 195 200 135 255 90Z"/><path d="M400 330C450 290 540 310 545 370C550 430 480 455 425 435C370 415 355 370 400 330Z"/><path d="M600 110C660 60 780 50 830 90V330C760 350 680 330 630 280C580 230 555 150 600 110Z"/></g>
+<g fill="none" style="stroke:var(--brown)" stroke-width="1.5" opacity=".6"><path d="M-20 365C60 320 135 335 185 385C230 430 205 500 150 530C95 560 30 575-20 575"/><path d="M-20 405C50 365 115 375 150 412C185 450 165 485 125 500C80 520 30 530-20 532"/><path d="M280 108C330 72 405 85 413 132C420 178 362 203 308 190C250 175 240 138 280 108Z"/><path d="M305 122C335 102 382 108 387 134C391 160 355 176 320 168C285 158 283 137 305 122Z"/><path d="M418 348C455 320 518 335 522 372C525 412 475 430 435 416C395 402 388 373 418 348Z"/><path d="M625 135C680 92 760 85 830 115M655 165C700 130 770 122 830 148M830 298C760 312 700 295 655 255C612 213 595 165 625 135M830 262C775 275 720 262 685 232C650 200 640 180 655 165"/></g>
+<path id="go" fill="none" style="stroke:var(--al)" stroke-width="6" d="M80 455C140 420 150 390 175 385C240 330 260 210 335 140C400 200 420 290 455 372C530 380 480 240 560 235C620 230 660 215 730 200"/>
+<g style="fill:var(--land);stroke:var(--al)" stroke-width="6"><circle cx="80" cy="455" r="11"/><circle cx="175" cy="385" r="11"/><circle cx="335" cy="140" r="11"/><circle cx="455" cy="372" r="11"/><circle cx="730" cy="200" r="11"/></g>
+<text x="62" y="498">Crime</text><text class="t" x="62" y="522">fraud, drugs, bribery</text>
+<text x="166" y="362" text-anchor="end">Placement</text><text class="t" x="197" y="412">cash enters a bank</text>
+<text x="262" y="60">Layering</text><text class="t" x="452" y="150">shell companies</text>
+<text class="t" x="400" y="475">many quick transfers</text>
+<text x="622" y="168">Integration</text><text class="t" x="640" y="240">property</text>
+</svg>
+</section>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px)}
+nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:600;padding:13px 6px 10px;border-bottom:4px solid transparent}nav a.on{border-color:#dcc07a}
+</style>
+<nav aria-label="Sections"><a href="#bank">Banks</a><a href="#sanctions">Sanctions</a><a href="#rules">Rules</a><a href="#why">Financial crime</a><a href="#lists">Lists</a><a href="#customer">Customers</a><a href="#screening">Name lab</a><a href="#payments">Payments</a><a href="#live">Live search</a><a href="#architecture">Technology</a><a href="#products">Products</a><a href="#infra">Cloud</a><a href="#ai">AI</a><a href="#fines">Fines</a><a href="#monitoring">Extras</a></nav>
+
+<style>
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:30px}.two>div{background:var(--sea);padding:26px 28px}.two>div+div{background:var(--deep);color:#f1ecdf}.two ul{margin:0;padding-left:20px;font-size:19px}.two li{margin-bottom:8px}@media(max-width:700px){.two{grid-template-columns:1fr}}
+</style>
+<section id="bank" style="padding-bottom:28px">
+<h2>What you see a bank do is only half the job</h2>
+<p><span>Soon your first salary will land in a bank account. You will see the money arrive. You will not see the checks it passed on the way, or what got caught.</span></p>
+</section>
+<style>
+.scene{background:#f2e8d0;margin:0;position:relative;overflow:hidden}.scene svg{display:block;width:100%;max-height:74vh;overflow:visible}.scene text{font:800 23px Overpass,"Segoe UI",sans-serif;fill:#16261f;text-anchor:middle}.scene .ru{font-size:19px}.scene .w{fill:#fff}.scene button{position:absolute;left:12px;bottom:12px;border-color:#16261f;color:#16261f;background:#fff}
+.n1{transform:translate(262px,250px)}.n2{transform:translate(640px,250px)}.n3{transform:translate(690px,250px);opacity:0}.nd{transform:translate(450px,396px)}#lampb{opacity:1}#bal0{opacity:0}
+.n1,.n2,.n3{animation:pay 10s linear infinite both}.n2{animation-delay:.8s}.n3{animation-delay:1.6s}.nd{animation:trap 10s linear infinite both}#lampb,#stop{animation:late 10s linear infinite both}#bal0{animation:b0 10s linear infinite both}#bal1{animation:b1 10s linear infinite both}#beam{animation:beam 1.2s ease-in-out infinite alternate}#hatch{animation:hatch 10s linear infinite both;transform-origin:412px 312px}
+@keyframes pay{0%{transform:translate(170px,250px);opacity:0}3%{transform:translate(215px,250px);opacity:1}32%{transform:translate(735px,250px);opacity:1}35%,100%{transform:translate(780px,250px);opacity:0}}
+@keyframes trap{0%,40%{transform:translate(256px,300px);opacity:0}43%{transform:translate(256px,250px);opacity:1}47%{transform:translate(262px,250px)}58%{transform:translate(450px,250px)}60%{transform:translate(443px,250px)}62%{transform:translate(457px,250px)}64%{transform:translate(443px,250px)}66%{transform:translate(450px,250px)}71%{transform:translate(450px,396px)}72.5%{transform:translate(450px,386px)}74%,96%{transform:translate(450px,396px);opacity:1}100%{transform:translate(450px,396px);opacity:0}}
+@keyframes late{0%,57%{opacity:0}59%,96%{opacity:1}100%{opacity:0}}@keyframes b0{0%,31%{opacity:1}33%,98%{opacity:0}100%{opacity:1}}@keyframes b1{0%,31%{opacity:0}33%,98%{opacity:1}100%{opacity:0}}
+@keyframes beam{from{transform:translateX(-52px)}to{transform:translateX(52px)}}@keyframes hatch{0%,64%{transform:none}66%,71%{transform:rotate(80deg)}74%,100%{transform:none}}
+@media(max-width:600px){.scene{padding-bottom:60px;background:linear-gradient(#f2e8d0 50%,#12362b 50%)}}
+.scene.off *{animation-play-state:paused!important}
+</style>
+<div class="scene" id="scene"><button type="button" id="ppause" aria-pressed="false">Pause</button>
+<svg viewBox="0 0 900 460" role="img" aria-label="Animation. Salary notes leave a company, pass through a bank's scanner and arrive in a student's account. A dirty note is stopped by the scanner and drops into a cage under the bank.">
+<circle cx="262" cy="76" r="34" fill="#d9b75f"/><path d="M590 96q8-26 34-22q14-24 38-8q26-2 24 30z" fill="#fff"/><path d="M196 140q6-18 24-14q10-16 26-4q18 0 16 18z" fill="#fff"/>
+<rect x="-1500" y="310" width="3900" height="160" fill="#12362b"/><rect x="-1500" y="310" width="3900" height="12" fill="#6f9480"/>
+<path d="M190 250H338M562 250H728" stroke="#16261f" stroke-width="4" stroke-dasharray="3 13" stroke-linecap="round"/>
+<g stroke="#16261f" stroke-width="2.5"><rect x="28" y="124" width="144" height="186" fill="#bccdbd"/><rect x="48" y="150" width="24" height="24" fill="#d9b75f"/><rect x="88" y="150" width="24" height="24" fill="#d9b75f"/><rect x="128" y="150" width="24" height="24" fill="#d9b75f"/><rect x="48" y="190" width="24" height="24" fill="#d9b75f"/><rect x="88" y="190" width="24" height="24" fill="#d9b75f"/><rect x="128" y="190" width="24" height="24" fill="#d9b75f"/><rect x="48" y="230" width="24" height="24" fill="#d9b75f"/><rect x="88" y="230" width="24" height="24" fill="#d9b75f"/><rect x="128" y="230" width="24" height="24" fill="#d9b75f"/><rect x="82" y="268" width="36" height="42" fill="#16261f"/></g>
+<rect x="350" y="168" width="200" height="142" fill="#e4ece3"/><rect x="386" y="340" width="128" height="98" fill="#07150f"/>
+<g class="nt n1"><g transform="translate(-34 -20)"><rect width="68" height="40" rx="4" fill="#a3c9ad" stroke="#16261f" stroke-width="2.5"/><circle cx="34" cy="20" r="12" fill="#fbf9f3"/><text x="34" y="27" class="ru">₹</text></g></g><g class="nt n2"><g transform="translate(-34 -20)"><rect width="68" height="40" rx="4" fill="#a3c9ad" stroke="#16261f" stroke-width="2.5"/><circle cx="34" cy="20" r="12" fill="#fbf9f3"/><text x="34" y="27" class="ru">₹</text></g></g><g class="nt n3"><g transform="translate(-34 -20)"><rect width="68" height="40" rx="4" fill="#a3c9ad" stroke="#16261f" stroke-width="2.5"/><circle cx="34" cy="20" r="12" fill="#fbf9f3"/><text x="34" y="27" class="ru">₹</text></g></g><g class="nt nd"><g transform="translate(-34 -20)"><rect width="68" height="40" rx="4" fill="#b39c86" stroke="#16261f" stroke-width="2.5"/><circle cx="34" cy="20" r="12" fill="#d8c8b4"/><text x="34" y="27" class="ru">₹</text><path d="M6 8l8 5M50 30l9-3M8 30l6-4M52 7l8 5" stroke="#241d18" stroke-width="4" stroke-linecap="round"/></g></g>
+<g stroke="#fbf9f3" stroke-width="4"><path d="M386 352V436"/><path d="M404 352V436"/><path d="M422 352V436"/><path d="M440 352V436"/><path d="M458 352V436"/><path d="M476 352V436"/><path d="M494 352V436"/><path d="M512 352V436"/></g><rect x="384" y="350" width="132" height="88" fill="none" stroke="#fbf9f3" stroke-width="5"/>
+<g stroke="#16261f" stroke-width="2.5"><path d="M242 280v-9h28v9" fill="none" stroke-width="5"/><rect x="220" y="279" width="72" height="42" rx="5" fill="#4a3b2f"/><path d="M220 297H292"/><rect x="250" y="291" width="12" height="11" fill="#d9b75f"/></g><text x="256" y="350" class="w">Criminal</text>
+<path id="hatch" d="M412 312H488" stroke="#16261f" stroke-width="8"/>
+<g id="beam"><rect x="446" y="196" width="8" height="112" fill="#c23a2e" opacity=".75"/></g>
+<g stroke="#16261f" stroke-width="2.5" stroke-linejoin="round"><path d="M318 140L450 70L582 140Z" fill="#2b6450"/><rect x="326" y="140" width="248" height="30" fill="#fbf9f3"/><rect x="338" y="168" width="22" height="142" fill="#fbf9f3" stroke="#16261f" stroke-width="2.5"/><rect x="540" y="168" width="22" height="142" fill="#fbf9f3" stroke="#16261f" stroke-width="2.5"/><circle cx="450" cy="112" r="14" fill="#a9d0b4"/><circle id="lampb" cx="450" cy="112" r="17" fill="#c23a2e"/></g><text x="450" y="163">BANK</text>
+<g><rect x="736" y="112" width="118" height="198" rx="16" fill="#16261f"/><rect x="746" y="130" width="98" height="160" rx="5" fill="#fbf9f3"/><circle cx="795" cy="160" r="15" fill="#bccdbd"/><path d="M770 200q25-34 50 0z" fill="#bccdbd"/><g id="bal0"><text x="795" y="246">₹0</text></g><g id="bal1"><rect x="746" y="214" width="98" height="76" fill="#a3c9ad"/><text x="795" y="244" style="font-size:20px">₹25,000</text><text x="795" y="270" style="font-size:16px">credited</text></g></g>
+<text x="100" y="108">Your company</text><text x="795" y="96">Your account</text><g id="stop"><text x="620" y="404" class="w" style="font-size:28px">Dirty money</text><text x="620" y="434" class="w" style="font-size:28px">trapped!</text></g>
+</svg></div>
+<section style="padding-top:36px">
+<div class="two" style="margin-top:0">
+<div><h3>What customers see</h3><ul><li data-ic="deposit">Depositing money</li><li data-ic="cash">Withdrawing cash</li><li data-ic="phone">Sending money by UPI or transfer</li><li data-ic="home">Education, home and car loans</li><li data-ic="card">Cards and savings</li></ul></div>
+<div><h3>What happens behind the counter</h3><ul><li data-ic="id">Checking who every customer really is</li><li data-ic="list">Checking whether a customer is on a banned list</li><li data-ic="stop">Checking payments before they leave</li><li data-ic="eye">Watching for strange patterns</li><li data-ic="flag">Reporting suspicion to the authorities</li></ul></div>
+</div>
+</section>
+
+<style>
+.quad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:30px}.quad div{background:var(--key);color:light-dark(#fff,#16261f);padding:22px 20px;font-size:16px}.quad b{display:block;font-size:24px;font-weight:800;line-height:1.1;margin-bottom:8px}@media(max-width:860px){.quad{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:460px){.quad{grid-template-columns:1fr}}
+</style>
+<section id="sanctions" class="sea">
+<h2>A sanction is a government saying “no business with them”</h2>
+<p><span>Countries use sanctions to put pressure on others without going to war. For example, the United States has a long-standing embargo on Cuba and wide sanctions on Russia. The UK, the European Union and the United Nations keep their own lists.</span></p>
+<h3 style="margin-top:30px">Who or what can be sanctioned</h3>
+<div class="quad" style="margin-top:12px">
+<div><b data-ic="person">A person</b>A leader, an arms dealer, someone who funds terrorism</div>
+<div><b data-ic="building">A company</b>A bank, a weapons maker, a front company</div>
+<div><b data-ic="ship">A vessel</b>A ship that secretly carries banned oil or goods</div>
+<div><b data-ic="globe">A country</b>Almost all trade blocked. This is called an embargo</div>
+</div>
+<style>
+.clips{margin-top:14px}.clip{display:flex;flex-direction:column;text-decoration:none;color:var(--ink)}.scr{flex:1;min-height:210px;background:#12362b;color:#f1ecdf;border:8px solid #16261f;border-radius:10px;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:22px;margin-bottom:10px}.scr svg{width:68px;height:68px;align-self:center;margin-top:12px}.scr circle{fill:#dcc07a}.scr path{fill:#16261f}.clip:hover circle{fill:#f1dda6}.scr em{font:600 22px/1.2 "Source Serif 4",Georgia,serif}.clip b{font-size:18px}
+</style>
+<h3 style="margin-top:40px">Sanctions in the news, October 2025</h3>
+<div class="clips"><a class="clip" href="https://www.youtube.com/watch?v=KAyAFTZHcXY" target="_blank" rel="noopener"><span class="scr"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30"/><path d="M26 20l20 12-20 12z"/></svg><em>US sanctions Russia’s two biggest oil companies</em></span><b>Watch Palki Sharma on Firstpost</b><small>Vantage. Opens on YouTube</small></a></div>
+<div class="g" style="--w:380px">
+<div><h3>Countries don't all agree</h3><p>India applies United Nations sanctions and its own terrorist lists. It has not joined the US sanctions on Russia or Cuba.</p></div>
+<div><h3>So why would an Indian bank check the US list?</h3><p>Because of the dollar. Most dollar payments pass through a bank in the US, where American law applies. Ignoring that list could cut a bank off from dollars.</p></div>
+</div>
+</section>
+
+<style>
+.auth{border-collapse:collapse;width:100%;margin-top:26px}.auth th,.auth td{text-align:left;vertical-align:top;padding:13px 18px 13px 0;border-bottom:1px solid var(--line)}.auth thead th{font-size:15px;border-bottom:3px solid var(--ink)}.fl{display:block;width:60px;height:40px;margin-bottom:8px;border:1px solid var(--line);border-radius:3px}.auth th .ic{display:grid;margin-bottom:8px}.auth tbody th{font-size:20px;font-weight:800;width:17%}
+@media(max-width:620px){.auth thead{display:none}.auth tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.auth th,.auth td{display:block;width:auto!important;border:0;padding:2px 0}}
+</style>
+<section id="rules">
+<h2>Banks follow the rules because the law gives no choice</h2>
+<p><span>Every country has authorities that inspect banks. A bank with weak checks can be fined even if it never meant to help a criminal. It can also lose its licence, and staff can be punished personally.</span></p>
+<table class="auth"><thead><tr><th>Where</th><th>Who watches the banks</th></tr></thead><tbody>
+<tr><th><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><path fill="#f4a13b" d="M0 0h54v12H0z"/><path fill="#fff" d="M0 12h54v12H0z"/><path fill="#2c7a45" d="M0 24h54v12H0z"/><circle cx="27" cy="18" r="4.500" fill="none" stroke="#1f3b8a" stroke-width="1.200"/><path stroke="#1f3b8a" stroke-width=".7" d="M27 13.500v9M22.500 18h9M23.800 14.800l6.400 6.400M30.200 14.800l-6.400 6.400"/></svg>India</th><td><b>Reserve Bank of India</b> sets the know-your-customer rules. <b>FIU-IND</b>, under the Finance Ministry, receives suspicious reports and issues fines. The <b>Enforcement Directorate</b> investigates money laundering, which means making criminal money look honest</td></tr>
+<tr><th><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><path fill="#1f3568" d="M0 0h54v36H0z"/><path stroke="#fff" stroke-width="7" d="M0 0l54 36M54 0L0 36"/><path stroke="#c23a2e" stroke-width="2.500" d="M0 0l54 36M54 0L0 36"/><path stroke="#fff" stroke-width="12" d="M27 0v36M0 18h54"/><path stroke="#c23a2e" stroke-width="7" d="M27 0v36M0 18h54"/></svg>UK</th><td><b>Financial Conduct Authority</b> fines firms for weak controls. <b>OFSI</b>, part of the Treasury, enforces financial sanctions</td></tr>
+<tr><th><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><path fill="#2c7a45" d="M0 0h54v12H0z"/><path fill="#fff" d="M0 12h54v12H0z"/><path fill="#16261f" d="M0 24h54v12H0z"/><path fill="#c23a2e" d="M0 0h15v36H0z"/></svg>UAE</th><td><b>Central Bank of the UAE</b> inspects and fines banks. The <b>Executive Office for Control and Non-Proliferation</b> publishes the sanctions lists</td></tr>
+<tr><th><svg class="fl" viewBox="0 0 54 36" aria-hidden="true"><path fill="#fff" d="M0 0h54v36H0z"/><path stroke="#c23a2e" stroke-width="2.770" d="M0 1.400h54M0 6.900h54M0 12.500h54M0 18h54M0 23.500h54M0 29.100h54M0 34.600h54"/><path fill="#1f3568" d="M0 0h24v19.400H0z"/><path stroke="#fff" stroke-width="2" stroke-dasharray="2 3" d="M3 4h19M5 8h17M3 12h19M5 16h17"/></svg>USA</th><td><b>OFAC</b> runs sanctions and <b>FinCEN</b> handles money laundering, both in the Treasury</td></tr>
+<tr><th data-ic="globe">Worldwide</th><td><b>FATF</b> sets the common standard that countries are measured against</td></tr>
+</tbody></table>
+<style>
+.tl{list-style:none;padding:0;margin-top:40px;display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr 1.2fr;border-top:5px solid var(--key)}.tl li{position:relative;padding:24px 20px 0 0;font-size:16px;line-height:1.5}.tl li::before{content:"";position:absolute;top:-14px;left:0;width:23px;height:23px;border-radius:50%;background:var(--land);border:5px solid var(--key)}.tl b{display:block;font:600 30px/1.1 "Source Serif 4",Georgia,serif;color:var(--hot)}.tl strong{display:block;font-weight:800;margin:4px 0 6px}.tl .x b{font-size:44px;color:var(--al)}.tl .x::before{background:var(--al);border-color:var(--al)}
+@media(max-width:900px){.tl{grid-template-columns:minmax(0,1fr);border-top:0;border-left:5px solid var(--key);margin-left:12px}.tl li{padding:0 0 22px 28px}.tl li::before{top:2px;left:-14px}}
+</style>
+<h2 style="font-size:32px;margin-top:56px">Everything sped up after the Twin Towers attack</h2>
+<p><span>Laws against dirty money already existed. After 11 September 2001, governments realised that following the money could also help stop terrorism. Checks became much stricter around the world, and the technology to run them grew quickly.</span></p>
+<ol class="tl"><li class=""><b>1970</b><strong>First US law</strong>The US Bank Secrecy Act makes banks keep records and report large cash payments.</li><li class=""><b>1989</b><strong>A world body</strong>FATF is created to fight money laundering, mainly drug money.</li><li class="x"><b>2001</b><strong>11 September</strong>The attackers had used ordinary bank accounts. Within weeks, the US passes the Patriot Act and FATF adds terrorist financing to its work.</li><li class=""><b>2004–05</b><strong>India acts</strong>FIU-IND is set up in 2004. The Prevention of Money Laundering Act takes effect in July 2005.</li><li class=""><b>Today</b><strong>Regulatory technology</strong>Manual checks can no longer keep up, so software and AI screen customers and payments. The industry calls this RegTech.</li></ol>
+</section>
+
+<style>
+.stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:6px solid var(--hot)}.stage div{padding:26px 20px 0 0;position:relative}.stage div::before{content:"";position:absolute;top:-15px;left:0;width:24px;height:24px;border-radius:50%;background:var(--land);border:6px solid var(--hot)}.stage p{font-size:16px}
+@media(max-width:620px){.stage{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--hot);margin-left:9px}.stage div{padding:0 0 14px 28px}.stage div::before{top:0;left:-15px}}
+</style>
+<section id="why" class="sea">
+<style>.flow{display:block;width:100%;max-width:540px;margin-top:20px}.flow rect{fill:var(--land);stroke:var(--ink);stroke-width:1.5}.flow text{font:400 14px Overpass,"Segoe UI",sans-serif;fill:var(--ink);text-anchor:middle}.flow .h{font-weight:800;font-size:16px}.flow .k rect{fill:var(--al);stroke:var(--al)}.flow .k text{fill:light-dark(#fff,#16261f)}.flow .d rect{stroke-dasharray:5 4}.flow path{fill:none;stroke:var(--ink);stroke-width:2;marker-end:url(#ah)}.flow .sg{text-anchor:start;font-weight:800;font-size:15.5px;fill:var(--hot)}.flow .sm3 .h{font-size:14px}.flow .dv{marker-end:none;stroke-dasharray:3 5}.flow .n{marker-end:none}</style>
+<h2>Anti-financial crime in a bank, and how it is handled</h2>
+<p><span>So how does a bank obey these rules? It has to catch two different problems: a person who is forbidden, and money that is dirty.</span></p>
+<div style="display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:24px"><span class="big" style="margin:0">2–5%</span><p style="margin:0;flex:1 1 280px">of the world's yearly output is laundered, on the UN's long-standing estimate. Nobody knows exactly, because it is hidden.</p></div>
+<div class="g" style="--w:400px">
+<div><h3 data-ic="ban" style="font-size:28px">The person is forbidden</h3><p>A government has banned dealing with this person, even if the money itself is clean. That is a <b>sanctions</b> matter.</p><p><b>Example:</b> Dawood Ibrahim is on the United Nations sanctions list. Banks must not open an account for him, and must not let him send or receive money. Imagine he tries anyway.</p><p>The bank also checks companies that he owns or controls, because he could hide behind their names.</p><svg class="flow" viewBox="0 0 422 560" role="img" aria-label="Dawood Ibrahim asks for an account, which raises a customer screening alert, or tries to send money, which raises a transaction screening alert. Both go to the compliance team, who refuse, freeze and report.">
+<path d="M211 62V92H101V126"/><path d="M211 92H321V126"/><path d="M101 188V246"/><path d="M321 188V246"/><path d="M101 309V340H211V371"/><path d="M321 309V340H211" class="n"/><path d="M211 433V491"/><g class=""><rect x="111" y="2" width="200" height="60"/><text class="h" x="211" y="28">Dawood Ibrahim</text><text x="211" y="48">on the UN sanctions list</text></g><g class=""><rect x="1" y="128" width="200" height="60"/><text class="h" x="101" y="154">Asks for an account</text><text x="101" y="174">goes to a bank</text></g><g class=""><rect x="221" y="128" width="200" height="60"/><text class="h" x="321" y="154">Tries to send money</text><text x="321" y="174">through any bank</text></g><g class="k"><rect x="1" y="248" width="200" height="60"/><text class="h" x="101" y="274">Customer screening</text><text x="101" y="294">ALERT: name matches</text></g><g class="k"><rect x="221" y="248" width="200" height="60"/><text class="h" x="321" y="274">Transaction screening</text><text x="321" y="294">ALERT: payment stopped</text></g><g class=""><rect x="111" y="373" width="200" height="60"/><text class="h" x="211" y="399">Compliance team</text><text x="211" y="419">checks and confirms</text></g><g class=""><rect x="111" y="493" width="200" height="60"/><text class="h" x="211" y="519">Refuse and freeze</text><text x="211" y="539">then report him</text></g></svg></div>
+<div><h3 data-ic="cash" style="font-size:28px">The money is dirty</h3><p>The money came from a crime, and someone wants to make it look honest. That is <b>money laundering</b>. Stopping it is called anti-money laundering, or AML.</p><p><b>Example:</b> imagine he wants to spend ₹90 lakh of criminal cash. He uses people whose names are on no list, and washes it in three stages.</p>
+<ul style="margin:0;padding-left:20px"><li><b>Placement:</b> the cash is put into the bank in smaller parts</li><li><b>Layering:</b> it is moved around until the trail is confusing</li><li><b>Integration:</b> it returns as fresh, honest-looking money</li></ul><svg class="flow" viewBox="0 0 424 606" role="img" aria-label="Placement: Dawood Ibrahim splits 90 lakh rupees of dirty cash between three ordinary people who deposit it. Layering: the money moves through a fake company and an account abroad, then into a second company. Integration: that company buys a hotel, whose income looks clean. AML monitoring can raise an alert, which the compliance team investigates and reports.">
+<path d="M262 56V72H148V92"/><path d="M262 56V92"/><path d="M262 72H376V92"/>
+<path d="M148 150L172 196"/><path d="M262 150L200 196"/><path d="M262 150L322 196"/><path d="M376 150L350 196"/>
+<path d="M252 220H271"/><path d="M271 238H253"/>
+<path d="M176 258V276H262V294"/><path d="M346 258V276H262" class="n"/><path d="M262 354V404"/><g class=""><rect x="162" y="2" width="200" height="54"/><text class="h" x="262" y="28">Dawood Ibrahim</text><text x="262" y="48">₹90 lakh of dirty cash</text></g><g class=""><rect x="98" y="94" width="100" height="56"/><text class="h" x="148" y="120">Person A</text><text x="148" y="140">₹30 lakh</text></g><g class=""><rect x="212" y="94" width="100" height="56"/><text class="h" x="262" y="120">Person B</text><text x="262" y="140">₹30 lakh</text></g><g class=""><rect x="322" y="94" width="100" height="56"/><text class="h" x="372" y="120">Person C</text><text x="372" y="140">₹30 lakh</text></g><g class=""><rect x="98" y="198" width="153" height="60"/><text class="h" x="174.5" y="224">Fake company</text><text x="174.5" y="244">false invoices</text></g><g class=""><rect x="273" y="198" width="149" height="60"/><text class="h" x="347.5" y="224">Account abroad</text><text x="347.5" y="244">sent out and back</text></g><g class=""><rect x="162" y="296" width="200" height="58"/><text class="h" x="262" y="322">New company</text><text x="262" y="342">the money joins up again</text></g><g class=""><rect x="162" y="406" width="200" height="60"/><text class="h" x="262" y="432">Buys a hotel</text><text x="262" y="452">earns “clean” money</text></g><text class="sg" x="0" y="126">Placement</text><text class="sg" x="0" y="280">Layering</text><text class="sg" x="0" y="442">Integration</text><path class="dv" d="M0 492H422"/><text class="sg" x="0" y="520">How the bank catches it</text><path d="M129 572H145"/><path d="M275 572H291"/><g class="sm3"><g class="k"><rect x="1" y="540" width="127" height="64"/><text class="h" x="64.5" y="566">AML alert</text><text x="64.5" y="586">too much cash</text></g><g class=""><rect x="147" y="540" width="127" height="64"/><text class="h" x="210.5" y="566">Compliance team</text><text x="210.5" y="586">asks for proof</text></g><g class=""><rect x="293" y="540" width="127" height="64"/><text class="h" x="356.5" y="566">Report</text><text x="356.5" y="586">to authorities</text></g></g></svg></div>
+</div>
+</section>
+
+<style>
+#lis rect{fill:#1d4d3e;stroke:#dcc07a}#lis .mid rect{fill:#dcc07a}#lis .mid text{fill:#16261f}#lis .dc{fill:#f1ecdf;stroke:#16261f}#lis .i1{animation:l1 5.4s linear infinite both}#lis .i2{animation:l2 3s linear infinite both}
+@keyframes l1{0%{transform:translate(200px,var(--y));opacity:0}8%,88%{opacity:1}100%{transform:translate(398px,185px);opacity:0}}@keyframes l2{0%{transform:translate(622px,185px);opacity:0}10%,88%{opacity:1}100%{transform:translate(796px,var(--y));opacity:0}}
+</style>
+<section id="lists" class="deep">
+<h2>Where does the list come from?</h2>
+<p><span>Governments and the United Nations write the sanctions lists and publish them <b>free</b> on their websites. But there are many lists, in different formats and languages. So specialist companies collect them all and sell banks one clean, combined feed.</span></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Diagram of where lists come from, scrolls sideways on small screens" style="overflow-x:auto;margin-top:24px">
+<svg id="lis" class="anim" viewBox="0 0 1000 370" role="img" aria-label="Lists flow from the United Nations, India, the United States, the United Kingdom, the European Union, news and courts into list companies, which clean and combine them and send them to banks."><path class="ln" d="M196 29L398 185"/><path class="ln" d="M196 91L398 185"/><path class="ln" d="M196 153L398 185"/><path class="ln" d="M196 215L398 185"/><path class="ln" d="M196 277L398 185"/><path class="ln" d="M196 339L398 185"/><path class="ln" d="M622 185L798 70"/><path class="ln" d="M622 185L798 185"/><path class="ln" d="M622 185L798 300"/><g class="i1" style="--y:29px;transform:translate(220px,48px);animation-delay:-0s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i1" style="--y:91px;transform:translate(248px,115px);animation-delay:-0.9s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i1" style="--y:153px;transform:translate(276px,166px);animation-delay:-1.8s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i1" style="--y:215px;transform:translate(304px,199px);animation-delay:-2.7s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i1" style="--y:277px;transform:translate(332px,215px);animation-delay:-3.6s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i1" style="--y:339px;transform:translate(360px,214px);animation-delay:-4.5s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i2" style="--y:70px;transform:translate(710px,127px);animation-delay:-0s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i2" style="--y:185px;transform:translate(710px,185px);animation-delay:-0.6s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><g class="i2" style="--y:300px;transform:translate(710px,242px);animation-delay:-1.2s"><g transform="translate(-12 -15)"><rect class="dc" width="24" height="30" rx="2"/><path d="M5 8h14M5 14h14M5 20h9" stroke="#16261f" stroke-width="2" fill="none"/></g></g><rect x="4" y="6" width="192" height="46" rx="5"/><text class="h" x="100" y="36">United Nations</text><rect x="4" y="68" width="192" height="46" rx="5"/><text class="h" x="100" y="98">India</text><rect x="4" y="130" width="192" height="46" rx="5"/><text class="h" x="100" y="160">United States</text><rect x="4" y="192" width="192" height="46" rx="5"/><text class="h" x="100" y="222">United Kingdom</text><rect x="4" y="254" width="192" height="46" rx="5"/><text class="h" x="100" y="284">European Union</text><rect x="4" y="316" width="192" height="46" rx="5"/><text class="h" x="100" y="346">News and courts</text><g class="mid"><rect x="400" y="100" width="222" height="170" rx="8"/><text class="h" x="511" y="138">List companies</text><text x="511" y="172">collect every list</text><text x="511" y="200">clean and combine them</text><text x="511" y="228">add missing details</text></g><rect x="800" y="38" width="196" height="64" rx="5"/><text class="h" x="898" y="77">Bank in Chennai</text><rect x="800" y="153" width="196" height="64" rx="5"/><text class="h" x="898" y="192">Bank in Dubai</text><rect x="800" y="268" width="196" height="64" rx="5"/><text class="h" x="898" y="307">Bank in London</text></svg></div>
+<h2 style="font-size:32px;margin-top:52px">The list never stays still</h2>
+<div class="g" style="--w:300px;margin-top:20px">
+<div><h3 data-ic="refresh">No fixed timetable</h3>The US adds and removes names whenever it needs to. A new name can appear on any day, so the bank's copy must be refreshed all the time.</div>
+<div><h3 data-ic="person">Names come and go</h3>People and companies are added, corrected and sometimes removed. Yesterday's list is already out of date.</div>
+<div><h3 data-ic="search">Every update means checking again</h3>When a new list arrives, the bank compares all its existing customers with it, not only new ones.</div>
+</div>
+<h2 style="font-size:32px;margin-top:52px">A whole business built on lists</h2>
+<p><span>If the lists are free, why pay? Think of it like a subscription: the bank pays every year for the hard work of searching, translating, checking and updating.</span></p>
+<div class="g" style="--w:300px;margin-top:20px">
+<div><span class="big">$96m</span>earned in just three months by the risk and compliance arm of <b>Dow Jones</b>, the publisher of The Wall Street Journal (October to December 2025)</div>
+<div><span class="big">Daily</span>updates to <b>World-Check</b>, one of the best-known lists. It belonged to Thomson Reuters until 2018 and is now part of the London Stock Exchange Group</div>
+<div><h3 data-ic="doc">What they add to a name</h3>Other spellings, birth dates, family and business links, companies the person owns, and news reports about them.</div>
+</div>
+</section>
+
+<style>
+.chain{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:3px}.chain li{background:var(--sea);padding:20px 18px 22px;font-size:16px}.chain li.k{background:var(--key);color:light-dark(#fff,#16261f)}.chain b{display:block;font-size:20px;line-height:1.15;font-weight:800;margin-bottom:8px}.sea .chain li:not(.k){background:var(--land)}
+@media(max-width:900px){.chain{grid-template-columns:1fr}.chain li{padding:14px 18px}}
+</style>
+<section id="customer">
+<h2>Customer screening: who are you, really?</h2>
+<p><span>Every new customer goes through the same steps before an account exists.</span></p>
+<ol class="chain">
+<li><b data-ic="id">You apply</b>You hand over documents: photo, PAN, Aadhaar or passport, proof of address. A company also names its real owners.</li>
+<li><b data-ic="phone">Onboarding system</b>Your details are typed in or scanned, and the documents are checked as genuine.</li>
+<li class="k"><b data-ic="search">Screening</b>Your name, birth date and country are compared with sanctions lists and bad news reports.</li>
+<li><b data-ic="check">Approval</b>No match: approved quickly. Possible match or higher risk: a person looks and decides.</li>
+<li><b data-ic="card">Account created</b>Only now can you deposit, withdraw and pay.</li>
+</ol>
+<h2 style="font-size:32px;margin-top:56px">Good today, listed tomorrow</h2>
+<p><span>One check at the start is not enough. A customer can turn to illegal business years later, so the bank screens <b>all its existing customers again and again</b>. This is called batch screening, and it usually runs overnight.</span></p>
+<div class="stage" style="margin-top:32px">
+<div><h3>2024</h3><p>A trader opens an account. No match on any list. Everything is fine.</p></div>
+<div><h3>2026</h3><p>He starts smuggling weapons. A government adds him to its sanctions list on a Tuesday.</p></div>
+<div><h3>That night</h3><p>Batch screening compares every customer with the updated list. He matches, and the bank can freeze the account.</p></div>
+</div>
+<style>#scan{display:block;width:100%;margin-top:26px}#scan circle,#scan path{fill:var(--brown)}#scan .hitp *{fill:var(--al);animation:hitp 6s linear infinite both}#scan rect{fill:var(--hot);opacity:.55;animation:sc 6s linear infinite both}@keyframes sc{0%{transform:none}80%,100%{transform:translateX(870px)}}@keyframes hitp{0%,54%{fill:var(--brown)}56%,97%{fill:var(--al)}100%{fill:var(--brown)}}</style>
+<svg id="scan" viewBox="0 0 884 136" role="img" aria-label="A scanning bar passes over a crowd of customers and one turns red"><g transform="translate(22 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(52 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(82 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(112 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(142 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(172 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(202 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(232 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(262 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(292 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(322 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(352 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(382 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(412 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(442 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(472 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(502 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(532 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(562 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(592 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(622 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(652 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(682 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(712 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(742 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(772 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(802 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(832 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(862 18)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(22 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(52 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(82 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(112 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(142 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(172 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(202 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(232 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(262 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(292 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(322 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(352 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(382 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(412 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(442 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(472 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(502 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(532 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(562 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(592 64)" class=hitp><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(622 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(652 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(682 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(712 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(742 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(772 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(802 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(832 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(862 64)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(22 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(52 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(82 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(112 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(142 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(172 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(202 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(232 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(262 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(292 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(322 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(352 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(382 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(412 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(442 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(472 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(502 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(532 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(562 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(592 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(622 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(652 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(682 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(712 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(742 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(772 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(802 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(832 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><g transform="translate(862 110)"><circle r="7"/><path d="M-10 21q0-12 10-12t10 12z"/></g><rect x="0" y="2" width="9" height="132" rx="4"/></svg>
+<p class="s" style="margin-top:8px">Batch screening: every customer is scanned again, and one now matches.</p>
+</section>
+
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:26px}@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
+.lab label{display:block;font-weight:600;margin-top:14px}.lab input[type=text],.lab input[type=number]{width:100%;min-height:48px;font-size:19px;padding:8px 12px;border:2px solid var(--ink);border-radius:4px;background:#0000;margin-top:4px}
+input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
+.hit{display:grid;grid-template-columns:minmax(0,1fr) 52px;gap:0 10px;padding:8px 0;align-items:baseline}.hit b{text-align:right;font-variant-numeric:tabular-nums}.hit.on span,.hit.on b{color:var(--al);font-weight:800}
+.bar{grid-column:1/-1;height:14px;background:var(--line);position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--soft)}.on .bar i{background:var(--al)}.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}
+.out{border-top:4px solid var(--ink);margin-top:18px;padding-top:14px}.out h3{font-size:26px}
+</style>
+<section id="screening" class="deep">
+<h2>Try to get past the screening engine</h2>
+<p><span>Real names arrive misspelt, reordered or translated from another alphabet, so engines use fuzzy matching: a score for how alike two names are. Pick a name or type your own. The list is invented.</span></p>
+<div class="lab">
+<div>
+<div class="row" id="names"></div>
+<label for="nm">Customer name</label><input id="nm" type="text" value="Victor Dragomiroff" autocomplete="off" spellcheck="false">
+<label for="yob">Year of birth</label><input id="yob" type="number" value="1968" min="1900" max="2026">
+<label for="th">Alert when the score reaches <output id="thv">82</output></label><input id="th" type="range" min="50" max="100" value="82">
+</div>
+<div><h3>Score against each entry on the list</h3><div id="hits"></div><div class="out" id="verdict" aria-live="polite"></div></div>
+</div>
+<div class="g" style="--w:320px;margin-top:44px">
+<div><h3>The slider is the hardest decision in the job</h3><p>Too strict and a disguised name slips through, which can break the law. Too loose and honest people are stopped, and the team drowns in alerts.</p><p class="s">This runs 14 invented customers through the engine above at your chosen score: 6 are listed names in disguise, 8 are innocent.</p></div>
+<div><span class="big" id="tp"></span>disguised names caught<p class="s" id="miss" style="margin-top:8px"></p></div>
+<div><span class="big" id="fp"></span>innocent people stopped<p class="s" id="false" style="margin-top:8px"></p></div>
+</div>
+</section>
+
+<style>
+#pay{background:var(--land);color:var(--ink);padding:10px 22px 18px;border-top:10px solid var(--ink)}#pay dl{margin:0}#pay dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}#pay dt{color:var(--soft);font-size:15px}#pay dd{margin:0;font-weight:600;overflow-wrap:anywhere}#pay mark{background:var(--al);color:light-dark(#fff,#16261f);padding:2px 5px}#pay .sm{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
+@media(max-width:480px){#pay dl div{grid-template-columns:1fr;gap:0}}
+#pbtn{flex-direction:column;align-items:stretch}#pbtn button{text-align:left}
+</style>
+<section id="payments" class="sea">
+<h2>Transaction screening: is this payment allowed to leave?</h2>
+<p><span>Suppose a Coimbatore textile company pays a supplier abroad. Cross-border payments usually travel as messages over a network called <b>Swift</b>, which links banks in more than 200 countries. Each bank on the way must check the message before passing it on.</span></p>
+<style>#sw{display:block;width:100%;margin-top:26px}#sw .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}#sw circle{fill:var(--land);stroke:var(--key);stroke-width:4}#sw .e{transform:translate(375px,30px);animation:sw 8s ease-in-out infinite both}@keyframes sw{0%,8%{transform:translate(125px,30px)}24%,34%{transform:translate(375px,30px)}50%,60%{transform:translate(625px,30px)}78%,96%{transform:translate(875px,30px)}100%{transform:translate(875px,30px);opacity:0}}@media(max-width:900px){#sw{display:none}}</style>
+<svg id="sw" viewBox="0 0 1000 60" aria-hidden="true"><path class="ln" d="M125 30H875"/><circle cx="125" cy="30" r="10"/><circle cx="375" cy="30" r="10"/><circle cx="625" cy="30" r="10"/><circle cx="875" cy="30" r="10"/><g class="e"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></svg>
+<ol class="chain" style="--n:4;margin-top:8px;margin-bottom:56px"><li><b data-ic="home">Company's bank in India</b>Screens the payment, then sends a Swift message</li><li class="k"><b data-ic="globe">Middle bank</b>Often in New York for dollars. Screens it again under US rules</li><li><b data-ic="home">Supplier's bank</b>Screens it once more when it arrives</li><li><b data-ic="cash">Supplier is paid</b>Only when every bank has cleared it</li></ol>
+<h2 style="font-size:32px">A payment carries far more than two names</h2>
+<p><span>The bank reads the whole message, not just the names: sender, receiver, their banks, addresses and even the free-text reference. Choose a payment to send. All parties are invented.</span></p>
+<div class="lab"><div><div class="row" id="pbtn"></div><div id="pout" class="out" aria-live="polite"></div></div><div id="pay"></div></div>
+</section>
+
+<style>
+.live{display:grid;gap:3px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}.live a{background:#f1ecdf;color:#16261f;text-decoration:none;padding:22px 20px;display:flex;flex-direction:column;gap:8px;font-size:16px}.live a:hover{background:#fff}.live b{font-size:23px;font-weight:800;line-height:1.15}.live u{margin-top:auto;font-weight:600}@media(max-width:760px){.live{grid-template-columns:1fr}}
+</style>
+<section id="live" class="deep">
+<h2>Let's search the real lists</h2>
+<p><span>OpenSanctions is a public website that gathers sanctions lists from many official sources. Banks do this kind of search automatically. We can do it by hand.</span></p>
+<div class="live">
+<a href="https://www.opensanctions.org/search/?q=Dawood+Ibrahim" target="_blank" rel="noopener"><b data-ic="person">Dawood Ibrahim</b>A sanctioned person, on the UN, US, UK and Indian lists. Open the record and count the other names he is listed under.<u>Search a person</u></a>
+<a href="https://www.opensanctions.org/search/?q=Sberbank" target="_blank" rel="noopener"><b data-ic="building">Sberbank</b>A sanctioned company, Russia's largest bank. See how many related companies appear.<u>Search a company</u></a>
+<a href="https://www.opensanctions.org/search/?q=9524463" target="_blank" rel="noopener"><b data-ic="ship">Ship 9524463</b>A sanctioned vessel. Ships change name and flag, so we search by the permanent IMO number.<u>Search a vessel</u></a>
+</div>
+<div class="g" style="--w:300px"><div><h3 data-ic="eye">What to look at in a record</h3>Other names, birth date, nationality, which governments listed them, and when.</div><div><h3 data-ic="id">Same name is not the same person</h3>Thousands of people share common names. That is why banks compare the birth date and country before deciding anything.</div></div>
+</section>
+
+<style>
+#dia{display:block;width:100%;min-width:900px;height:auto}#dia rect{fill:var(--land);stroke:var(--ink);stroke-width:2}#dia .e rect{fill:var(--deep)}#dia .e text{fill:#f1ecdf}#dia text{font:400 15px Overpass,"Segoe UI",sans-serif;fill:var(--ink)}#dia .h{font-weight:800;font-size:16px}#dia .l{font-weight:800;font-size:22px}#dia .n{font-weight:600;fill:var(--hot)}
+#dia .w path{fill:none;stroke:var(--ink);stroke-width:3;marker-end:url(#ah)}#dia .w.on path{stroke:var(--hot);stroke-width:5;marker-end:url(#ao)}#dia .w.on path{stroke-dasharray:12 7;animation:go2 .9s linear infinite}@keyframes go2{to{stroke-dashoffset:-19}}#dia [data-r]{transition:opacity .2s}#dia .off{opacity:.18}
+#architecture .scroll{overflow-x:auto;margin-top:18px}#asteps{border-top:4px solid var(--ink);padding-top:14px;margin-top:18px}
+#cmp{border-collapse:collapse;width:100%;margin-top:36px}#cmp th,#cmp td{text-align:left;vertical-align:top;padding:12px 18px 12px 0;border-bottom:1px solid var(--line)}#cmp thead th{border-bottom:3px solid var(--ink);font-size:19px}#cmp tbody th{width:20%}
+@media(max-width:620px){#cmp thead{display:none}#cmp tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}#cmp th,#cmp td{display:block;width:auto!important;border:0;padding:2px 0}#cmp td::before{content:attr(data-l);font-weight:600;color:var(--soft);display:block;font-size:14px}}
+</style>
+<style>.parts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;margin-top:14px}.parts div{background:var(--land);padding:18px 18px 20px}.parts b{font-size:19px;font-weight:800}.parts p{font-size:16px;margin:4px 0 10px}@media(max-width:980px){.parts{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.parts{grid-template-columns:1fr}}</style>
+<section id="architecture" class="sea">
+<h2>How the technology fits together</h2>
+<p><span>Customers and payments arrive from different systems, but both are cleaned, scored against the same kind of lists and passed to a person if they match. Pick a route to follow it.</span></p>
+<div class="row" id="abtn"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Architecture diagram, scrolls sideways on small screens">
+<svg id="dia" viewBox="0 0 1200 610" role="img" aria-label="Customer records and payments both flow into a screening engine. Governments publish lists, list companies combine them, and the bank's list management loads them into the engine. Clear results go straight through. Matches go to case management, where a person releases false matches or blocks and reports confirmed ones. Everything is saved to an audit store.">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" style="fill:var(--ink)"/></marker><marker id="ao" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" style="fill:var(--hot)"/></marker></defs>
+<g data-r="c"><text class="l" x="6" y="30">Customer screening</text></g>
+<g data-r="p"><text class="l" x="6" y="300">Transaction screening</text></g>
+<g class="w" data-r="c"><path d="M181 95H214"/></g>
+<g class="w" data-r="c u"><path d="M396 95H449"/></g>
+<g class="w" data-r="c"><path d="M681 95H1004"/><text class="n" x="700" y="82">no match</text></g>
+<g class="w" data-r="p"><path d="M181 365H214"/><path d="M396 365H449"/><path d="M681 365H1004"/><text class="n" x="700" y="390">no match</text></g>
+<g class="w" data-r="c p u"><path d="M681 230H759"/><text class="n" x="692" y="217">match</text></g>
+<g class="w" data-r="c"><path d="M850 184V102"/><text class="n" x="862" y="148">false match</text></g>
+<g class="w" data-r="p"><path d="M850 276V358"/><text class="n" x="862" y="325">false match</text></g>
+<g class="w" data-r="c p u"><path d="M941 230H1004"/></g>
+<g class="w" data-r="u"><path d="M167 535H194"/><path d="M391 535H426"/></g>
+<g class="w" data-r="c p u"><path d="M514 489V426"/></g>
+<g class="w" data-r="c p u"><path d="M645 421V535H759"/></g>
+<g data-r="c"><rect x="6" y="50" width="174" height="90"/><text class="h" x="20" y="82">Onboarding system</text><text x="20" y="106">Application form</text><text x="20" y="126">and documents</text></g>
+<g data-r="c u"><rect x="216" y="50" width="180" height="90"/><text class="h" x="230" y="82">Customer records</text><text x="230" y="106">Names, birth dates,</text><text x="230" y="126">countries, owners</text></g>
+<g data-r="p"><rect x="6" y="320" width="174" height="90"/><text class="h" x="20" y="352">Payment channels</text><text x="20" y="376">App, online, branch,</text><text x="20" y="396">incoming from banks</text></g>
+<g data-r="p"><rect x="216" y="320" width="180" height="90"/><text class="h" x="230" y="352">Payment hub</text><text x="230" y="376">Checks the message</text><text x="230" y="396">and holds the money</text></g>
+<g class="e" data-r="c p u"><rect x="451" y="40" width="230" height="380"/><text class="l" x="472" y="150">Screening engine</text><text x="472" y="190">Clean up the data</text><text x="472" y="218">Fuzzy match the names</text><text x="472" y="246">Apply rules and exceptions</text><text x="472" y="274">Score against the threshold</text></g>
+<g data-r="c p u"><rect x="761" y="185" width="180" height="90"/><text class="h" x="775" y="217">Case management</text><text x="775" y="241">Analyst reviews, then</text><text x="775" y="261">a second reviewer</text></g>
+<g data-r="c"><rect x="1006" y="50" width="188" height="90"/><text class="h" x="1020" y="82">Account opens</text><text x="1020" y="106">Screened again when</text><text x="1020" y="126">lists or details change</text></g>
+<g data-r="c p u"><rect x="1006" y="185" width="188" height="90"/><text class="h" x="1020" y="217">Confirmed match</text><text x="1020" y="241">Freeze or block, then</text><text x="1020" y="261">report to authorities</text></g>
+<g data-r="p"><rect x="1006" y="320" width="188" height="90"/><text class="h" x="1020" y="352">Payment sent</text><text x="1020" y="376">Swift, RTGS, NEFT,</text><text x="1020" y="396">Faster Payments</text></g>
+<g data-r="u"><rect x="6" y="490" width="160" height="90"/><text class="h" x="18" y="522">Governments</text><text x="18" y="546">UN, India, US,</text><text x="18" y="566">UK, EU: free lists</text></g>
+<g data-r="u"><rect x="196" y="490" width="194" height="90"/><text class="h" x="208" y="522">List companies</text><text x="208" y="546">such as Dow Jones:</text><text x="208" y="566">one combined feed</text></g>
+<g data-r="c p u"><rect x="428" y="490" width="174" height="90"/><text class="h" x="440" y="522">List management</text><text x="440" y="546">Bank checks, loads,</text><text x="440" y="566">tracks each version</text></g>
+<g data-r="c p u"><rect x="761" y="490" width="180" height="90"/><text class="h" x="775" y="522">Audit store</text><text x="775" y="546">Scores, decisions,</text><text x="775" y="566">list version used</text></g>
+</svg></div>
+<div id="asteps" aria-live="polite"></div>
+<h3 style="margin-top:44px;font-size:26px">What each box does</h3>
+<div class="parts">
+<div><b data-ic="phone">Onboarding system</b><p>The digital application form. It collects details and documents and checks they are genuine.</p><small>Web and mobile apps, document scanning, face matching</small></div>
+<div><b data-ic="data">Customer records</b><p>The bank's master address book. One trusted record per customer, kept up to date.</p><small>Databases such as Oracle or SQL Server</small></div>
+<div><b data-ic="swap">Payment hub</b><p>The sorting office. It receives every payment, holds it and sends it on when cleared.</p><small>Swift and ISO 20022 messages, IBM MQ, Kafka</small></div>
+<div><b data-ic="refresh">List management</b><p>Downloads new sanctions lists, checks them and loads them without breaking anything.</p><small>Automated feeds, version control</small></div>
+<div><b data-ic="search">Screening engine</b><p>A search engine that expects spelling mistakes. It gives every name a score for how close it is.</p><small>Fuzzy matching, rules, Java, C++ or Python services</small></div>
+<div><b data-ic="case">Case management</b><p>The analyst's to-do list. Each possible match becomes a case with evidence, notes and a decision.</p><small>Workflow tools, dashboards</small></div>
+<div><b data-ic="flag">Reporting</b><p>A confirmed match is frozen and reported. In India, reports go to FIU-IND, and list matches also go to the regulator and the Home Ministry.</p><small>Secure government portals</small></div>
+<div><b data-ic="box">Audit store</b><p>The bank's memory. Years later it must prove what it checked, when and against which list.</p><small>Databases, long-term archives</small></div>
+</div>
+<table id="cmp"><thead><tr><th></th><th>Customer screening</th><th>Transaction screening</th></tr></thead><tbody>
+<tr><th>Starts when</th><td data-l="Customer">An account opens, details change or a list changes</td><td data-l="Transaction">A payment is sent or received</td></tr>
+<tr><th>Data checked</th><td data-l="Customer">Structured records: name, birth date, country, company owners</td><td data-l="Transaction">The payment message, including addresses, banks and free text</td></tr>
+<tr><th>Lists used</th><td data-l="Customer">Sanctions lists and bad news reports</td><td data-l="Transaction">Mainly sanctions, plus countries, banks and ships</td></tr>
+<tr><th>How it runs</th><td data-l="Customer">Live for new customers, in bulk for existing ones</td><td data-l="Transaction">Live, while the payment waits</td></tr>
+<tr><th>Hardest part</th><td data-l="Customer">Rescreening millions of records without flooding the team</td><td data-l="Transaction">Being fast, always available and never losing a payment</td></tr>
+</tbody></table>
+<p class="s" style="margin-top:14px">A simplified, generic design. Large banks often run separate engines for customers and payments, or one per region.</p>
+</section>
+
+<style>
+#products .parts div{background:#1d4d3e}#products strong{color:#dcc07a;font-size:18px;font-weight:800;line-height:1.25;display:block}
+.trip{list-style:none;padding:0;margin-top:26px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:3px}.trip li{background:#1d4d3e;padding:18px 15px 20px;font-size:15px;line-height:1.4;border-top:6px solid #4d7a68;animation:stop 12s linear infinite both;animation-delay:var(--d)}.trip b{display:block;font-size:22px;font-weight:800;line-height:1.1}.trip i{display:block;font-style:normal;font-weight:600;color:#dcc07a;margin:3px 0 10px}
+@keyframes stop{0%,15%{border-color:#dcc07a;background:#34705b}18%,97%{border-color:#4d7a68;background:#1d4d3e}100%{border-color:#dcc07a;background:#34705b}}
+@media(max-width:1000px){.trip{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:560px){.trip{grid-template-columns:1fr}}
+</style>
+<section id="products" class="deep">
+<h2>The real products behind the boxes</h2>
+<p><span>Banks rarely build all of this themselves. They buy specialist products and connect them. Follow one example: a Coimbatore textile company imports a machine and pays with a <b>letter of credit</b>, a bank's written promise that the supplier will be paid once the goods are shipped.</span></p>
+<ol class="trip"><li style="--d:-12s"><b data-ic="id">Fenergo</b><i>Onboarding</i>Collects the company’s documents and finds out who really owns it</li><li style="--d:-10s"><b data-ic="search">Fircosoft</b><i>Customer screening</i>Checks the company and its owners against the sanctions lists</li><li style="--d:-8s"><b data-ic="data">Temenos</b><i>Core banking</i>Opens the account and keeps the balance</li><li style="--d:-6s"><b data-ic="ship">Eximbills</b><i>Trade finance</i>Issues the letter of credit for the machine</li><li style="--d:-4s"><b data-ic="search">Fircosoft</b><i>Transaction screening</i>Checks the supplier, the banks, the ship and the ports</li><li style="--d:-2s"><b data-ic="send">SAA</b><i>Swift gateway</i>Sends the message to the supplier’s bank</li></ol>
+<p class="s" style="margin-top:14px">SAA is short for Swift Alliance Access, the bank's doorway to the Swift network.</p>
+<h3 style="margin-top:44px;font-size:26px">Who makes what</h3>
+<div class="parts"><div><b data-ic="id">Onboarding and KYC</b><p><strong>Fenergo</strong></p><small>Also: Pega, NICE Actimize</small></div><div><b data-ic="data">Core banking</b><p><strong>Temenos</strong></p><small>Also: Infosys Finacle and TCS BaNCS (both from India), Oracle FLEXCUBE</small></div><div><b data-ic="ship">Trade finance</b><p><strong>Eximbills, by China Systems</strong></p><small>Also: Finastra, Surecomp, Newgen</small></div><div><b data-ic="swap">Payment hub</b><p><strong>Finastra</strong></p><small>Also: ACI Worldwide, Volante</small></div><div><b data-ic="search">Sanctions screening</b><p><strong>Fircosoft, by LexisNexis Risk Solutions</strong></p><small>Also: Oracle, NICE Actimize, ComplyAdvantage</small></div><div><b data-ic="list">Watchlist data</b><p><strong>Dow Jones</strong></p><small>Also: LSEG World-Check, LexisNexis WorldCompliance</small></div><div><b data-ic="eye">AML monitoring</b><p><strong>NICE Actimize</strong></p><small>Also: SAS, Oracle</small></div><div><b data-ic="send">Swift gateway</b><p><strong>Swift Alliance Access (SAA)</strong></p><small>Also: Alliance Entry, a lighter version</small></div></div>
+<p class="s" style="margin-top:14px">Well-known examples, not recommendations or a list of what any one bank uses. Many vendors cover more than one box.</p>
+</section>
+
+<style>
+.anim{display:block;width:100%;min-width:760px;height:auto}.anim text{font:400 17px Overpass,"Segoe UI",sans-serif;fill:var(--ink);text-anchor:middle}.anim .h{font-weight:800;font-size:20px}.anim rect{fill:var(--land);stroke:var(--ink);stroke-width:2}.anim .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}
+#infra .parts div{background:var(--sea)}#inf .site>rect{fill:var(--sea)}#inf .pod rect{fill:var(--key);stroke:none}#inf .pod text{fill:light-dark(#f1ecdf,#16261f);font-weight:600;font-size:16px}#inf .pod path{stroke:light-dark(#dcc07a,#16261f);stroke-width:2}#inf .off1{opacity:0}#inf .site,#inf .off1{transition:opacity .4s}
+#inf .q g,#inf .m g{animation:2.4s linear infinite both}#inf .q>g{animation-name:qq}#inf .ma>g{animation-name:qa}#inf .mb>g{animation-name:qb}#inf .mc{opacity:0}#inf .mc>g{animation-name:qb}
+@keyframes qq{from{transform:translate(172px,210px)}to{transform:translate(448px,210px)}}@keyframes qa{0%{transform:translate(448px,210px);opacity:1}90%{transform:translate(545px,108px);opacity:1}100%{transform:translate(550px,105px);opacity:0}}@keyframes qb{0%{transform:translate(448px,210px);opacity:1}90%{transform:translate(545px,312px);opacity:1}100%{transform:translate(550px,315px);opacity:0}}
+#inf .q rect,#inf .m rect{fill:#dcc07a;stroke:#16261f}#inf .q>g>g,#inf .m>g>g{animation:none}#inf.down .sa{opacity:.22}#inf.down .off1{opacity:1}#inf.down .ma{opacity:0}#inf.down .mc{opacity:1}
+</style>
+<section id="infra">
+<h2>The machinery underneath: a bank can never switch off</h2>
+<p><span>Payments arrive day and night, so the screening system must keep running even when a computer, or a whole data centre, fails. This is a typical modern setup. Try switching one site off.</span></p>
+<div class="row"><button type="button" id="fail" aria-pressed="false">Switch off site A</button></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Infrastructure animation, scrolls sideways on small screens" style="overflow-x:auto">
+<svg id="inf" class="anim" viewBox="0 0 1000 420" role="img" aria-label="Payment messages enter an IBM MQ queue and are shared between two active sites, each a Kubernetes cluster running containers. If site A fails, all messages go to site B.">
+<path class="ln" d="M170 210H450M450 210L552 105M450 210L552 315"/>
+<g class="q"><g style="transform:translate(200px,210px)"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g><g style="transform:translate(290px,210px);animation-delay:-.8s"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g><g style="transform:translate(380px,210px);animation-delay:-1.6s"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></g>
+<g class="m ma"><g style="transform:translate(500px,155px)"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></g><g class="m mb"><g style="transform:translate(500px,265px);animation-delay:-1.2s"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></g><g class="m mc"><g style="transform:translate(480px,245px)"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></g>
+<g class=""><rect x="4" y="168" width="166" height="84" rx="6"/><text class="h" x="87" y="206">Payments</text><text x="87" y="230">all channels</text></g>
+<rect x="232" y="176" width="200" height="68" rx="34" style="fill:none;stroke-width:4;stroke:var(--hot)"/><text class="h" x="332" y="160">IBM MQ queue</text><text x="332" y="272">Waits safely in line</text>
+<g class="site sa"><rect x="556" y="14" width="436" height="180" rx="10"/><text class="h" x="774" y="46">Site A: Kubernetes cluster</text><g class="pod"><rect x="590" y="66" width="114" height="74" rx="5"/><path d="M602 80h90M602 86h90"/><text x="647" y="118">Screening</text></g><g class="pod"><rect x="718" y="66" width="114" height="74" rx="5"/><path d="M730 80h90M730 86h90"/><text x="775" y="118">Screening</text></g><g class="pod"><rect x="846" y="66" width="114" height="74" rx="5"/><path d="M858 80h90M858 86h90"/><text x="903" y="118">Cases</text></g><text x="774" y="174">Docker containers</text></g>
+<g class="site"><rect x="556" y="226" width="436" height="180" rx="10"/><text class="h" x="774" y="258">Site B: Kubernetes cluster</text><g class="pod"><rect x="590" y="278" width="114" height="74" rx="5"/><path d="M602 292h90M602 298h90"/><text x="647" y="330">Screening</text></g><g class="pod"><rect x="718" y="278" width="114" height="74" rx="5"/><path d="M730 292h90M730 298h90"/><text x="775" y="330">Screening</text></g><g class="pod"><rect x="846" y="278" width="114" height="74" rx="5"/><path d="M858 292h90M858 298h90"/><text x="903" y="330">Cases</text></g><text x="774" y="386">Docker containers</text></g>
+<g class="off1"><rect x="640" y="78" width="268" height="52" rx="4" style="fill:var(--al);stroke:none"/><text class="h" x="774" y="111" style="fill:#fff">Site A is down</text></g>
+</svg></div>
+<div class="out" id="iout" aria-live="polite"></div>
+<div class="parts" style="margin-top:32px">
+<div><b data-ic="cloud">Cloud</b><p>Renting computers instead of buying them. Extra power can be added on a busy salary day.</p><small>AWS, Microsoft Azure, Google Cloud, or a bank's private cloud</small></div>
+<div><b data-ic="cube">Docker</b><p>Packs a program with everything it needs, like a lunch box. It runs the same way anywhere.</p><small>Containers</small></div>
+<div><b data-ic="wheel">Kubernetes</b><p>The manager of all those boxes. If one stops, it starts another. If work grows, it adds more.</p><small>Also OpenShift, EKS, AKS, GKE</small></div>
+<div><b data-ic="queue">IBM MQ</b><p>A post office for messages. It holds each payment until the next system has safely collected it.</p><small>Also Kafka, for high-volume streams</small></div>
+<div><b data-ic="swap">Active-active</b><p>Two sites work at the same time. If one fails, the other is already running and takes over.</p><small>The cheaper option is active-passive: the second site waits on standby</small></div>
+<div><b data-ic="copy">Database replication</b><p>Every decision is copied to the other site, so nothing is forgotten in a failure.</p><small>Oracle, SQL Server, PostgreSQL</small></div>
+<div><b data-ic="rocket">Automated release</b><p>New versions are tested and installed by a pipeline, not by hand at midnight.</p><small>Git, Jenkins, Helm</small></div>
+<div><b data-ic="chart">Monitoring</b><p>Live dashboards watch queue length, speed and errors, and wake an engineer if needed.</p><small>Grafana, Splunk, Prometheus</small></div>
+</div>
+<p class="s" style="margin-top:14px">A generic example. Product names are examples, not recommendations.</p>
+</section>
+
+<style>
+.fun{margin-top:22px}.fun div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;margin-bottom:10px}.fun b{font-size:24px;font-weight:800;text-align:right;font-variant-numeric:tabular-nums}.fun span{position:relative;padding:12px 0 12px 12px;display:block}.fun i{position:absolute;inset:0 auto 0 0;background:var(--line)}.fun .z i{background:var(--al)}.fun em{font-style:normal;position:relative}
+.met{margin-top:34px}.met div{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(0,1fr);gap:8px 28px;padding:16px 0;border-top:1px solid var(--line)}@media(max-width:760px){.met div{grid-template-columns:1fr}.fun div{grid-template-columns:86px minmax(0,1fr)}.fun b{font-size:19px}}
+</style>
+<section id="ai" class="deep">
+<h2>How AI can be used in this domain</h2>
+<div class="g" style="--w:380px">
+<div><h3 data-ic="person">Today: people check every alert</h3><p>Swift reports industry figures of 5–10% of payments raising an alert, with 99% of those alerts false. For a bank sending one million payments, even the lower rate means 50,000 alerts, and an operator opens each one.</p></div>
+<div class="fun" style="margin-top:0"><div><b>1,000,000</b><span><i style="width:100%"></i><em>payments</em></span></div><div><b>50,000</b><span><i style="width:5%"></i><em>alerts for operators</em></span></div><div class="z"><b>500</b><span><i style="width:3px"></i><em>worth a closer look</em></span></div></div>
+</div>
+<h2 style="font-size:32px;margin-top:56px">Tomorrow: agents close the easy ones, people judge the critical ones</h2>
+<p><span>An AI agent is a program that can carry out a task in steps, using tools, and explain what it did.</span></p>
+<style>#aig rect{fill:#1d4d3e;stroke:#dcc07a}#aig .hu rect{fill:var(--al);stroke:none}#aig .hu text{fill:#16261f}#aig .cl rect{fill:#8fb8a2;stroke:none}#aig .cl text{fill:#16261f}#aig .ok{fill:#dcc07a;animation:ok 5.25s linear infinite both}#aig .bad{fill:var(--al);animation:bad 5.25s linear infinite both}
+@keyframes ok{0%{transform:translate(30px,165px);opacity:0}5%{opacity:1}70%{transform:translate(720px,165px)}96%{transform:translate(815px,82px);opacity:1}100%{transform:translate(830px,78px);opacity:0}}@keyframes bad{0%{transform:translate(30px,165px);opacity:0}5%{opacity:1}70%{transform:translate(720px,165px)}96%{transform:translate(815px,248px);opacity:1}100%{transform:translate(830px,252px);opacity:0}}
+#ai .parts div{background:#1d4d3e}</style>
+<div class="scroll" tabindex="0" role="region" aria-label="AI agent animation, scrolls sideways on small screens" style="overflow-x:auto;margin-top:18px">
+<svg id="aig" class="anim" viewBox="0 0 1000 330" role="img" aria-label="Alerts flow through three AI agents that gather facts, compare and decide. Most are closed by the agents. Critical ones go to an operator.">
+<path class="ln" d="M20 165H720L820 80M720 165L820 250"/><circle class="ok" r="11" style="animation-delay:-0s;transform:translate(230px,165px)"/><circle class="ok" r="11" style="animation-delay:-0.75s;transform:translate(410px,165px)"/><circle class="ok" r="11" style="animation-delay:-1.5s;transform:translate(580px,165px)"/><circle class="ok" r="11" style="animation-delay:-2.25s;transform:translate(750px,120px)"/><circle class="ok" r="11" style="animation-delay:-3s;transform:translate(800px,95px)"/><circle class="ok" r="11" style="animation-delay:-3.75s;transform:translate(60px,165px)"/><circle class="ok" r="11" style="animation-delay:-4.5s;transform:translate(90px,150px)"/><circle class="bad" r="14" style="animation-delay:-3.1s;transform:translate(775px,212px)"/>
+<text class="h" x="58" y="130">Alerts</text>
+<g class=""><rect x="130" y="118" width="160" height="94" rx="6"/><text class="h" x="210" y="161">Agent 1</text><text x="210" y="185">gathers the facts</text></g><g class=""><rect x="330" y="118" width="160" height="94" rx="6"/><text class="h" x="410" y="161">Agent 2</text><text x="410" y="185">compares them</text></g><g class=""><rect x="530" y="118" width="160" height="94" rx="6"/><text class="h" x="610" y="161">Agent 3</text><text x="610" y="185">makes the call</text></g>
+<g class="cl"><rect x="822" y="30" width="174" height="100" rx="6"/><text class="h" x="909" y="76">Closed by AI</text><text x="909" y="100">reason is saved</text></g><g class="hu"><rect x="822" y="200" width="174" height="100" rx="6"/><text class="h" x="909" y="246">Operator</text><text x="909" y="270">critical alerts only</text></g>
+</svg></div>
+<div class="g" style="--w:300px">
+<div><h3 data-ic="robot">What an agent can close</h3>Clear false matches. Same name, but a different birth date, country and document number. It writes down the reason and moves on.</div>
+<div><h3 data-ic="person">What must reach an operator</h3>Close matches, missing details, large amounts, high-risk countries, and anything the agent is unsure about.</div>
+<div><h3 data-ic="check">How the operator's job changes</h3>Less clicking “not a match” hundreds of times a day. More real investigation, and checking samples of the agent's work.</div>
+</div>
+<h2 style="font-size:32px;margin-top:56px">How sure must the AI be before it closes an alert alone?</h2>
+<style>.cells{display:grid;grid-template-columns:repeat(25,minmax(0,1fr));gap:4px}.cells i{aspect-ratio:1;border-radius:3px;background:#4d7a68}.cells .o{background:#dcc07a}.cells .t{background:var(--al)}.cells .x{background:var(--al);outline:3px solid #fff}.key{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:12px;font-size:15px}.key span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:3px;background:var(--k);margin-right:8px;vertical-align:-1px}@media(max-width:600px){.cells{grid-template-columns:repeat(20,minmax(0,1fr));gap:3px}}</style>
+<div class="lab">
+<div><p>200 invented alerts. Two of them are real matches hidden among the false ones. Move the slider and watch who handles what.</p>
+<label for="sure">Agent may close when it is at least <output id="surev">95</output>% sure</label><input id="sure" type="range" min="60" max="99" value="95">
+<label class="ck" for="rule"><input id="rule" type="checkbox"><span>Add a safety rule<small>If the birth date also matches, always send it to a person</small></span></label>
+<div class="out" id="aout" aria-live="polite"></div></div>
+<div><div class="cells" id="cells" aria-hidden="true"></div><div class="key"><span style="--k:#4d7a68">Closed by AI</span><span style="--k:#dcc07a">Sent to an operator</span><span style="--k:var(--al)">Real match (white border: wrongly closed)</span></div></div>
+</div>
+<h2 style="font-size:32px;margin-top:56px">The AI toolkit</h2>
+<div class="parts" style="margin-top:18px">
+<div><b data-ic="link">Entity resolution</b><p>Works out that three slightly different records are the same person.</p></div>
+<div><b data-ic="net">Network analysis</b><p>Draws links between accounts, phones and companies to expose a hidden ring.</p></div>
+<div><b data-ic="chart">Machine learning</b><p>Learns what is normal for each customer and ranks alerts by risk.</p></div>
+<div><b data-ic="doc">Language models</b><p>Read documents and news, then write the case summary in plain words.</p></div>
+</div>
+<div class="g" style="--w:380px;margin-top:52px">
+<div><h3 data-ic="stop">Why not remove people completely?</h3><p>If an AI wrongly closes a real sanctions match, the bank has broken the law, and “the computer did it” is no excuse. So banks add limits:</p><ul style="padding-left:20px;margin:0"><li>A clear list of what the agent may never close</li><li>A written reason for every decision</li><li>People re-check random samples of closed alerts</li><li>A stop button that works at once</li></ul><p style="margin-top:14px">India's Reserve Bank issued guidance on responsible AI on 10 December 2026. It asks for more human control where the consequences are bigger, and a way to stop an agent.</p></div>
+<div><h3 data-ic="chart">How far UK financial firms have gone</h3><p>Share of firms using AI agents at each level of freedom, in a 2026 Bank of England and FCA survey.</p>
+<div class="fun lad"><div><b>80%</b><span><i style="width:80%"></i><em>AI suggests, a person decides</em></span></div><div><b>46%</b><span><i style="width:46%"></i><em>AI acts within fixed rules</em></span></div><div><b>22%</b><span><i style="width:22%"></i><em>AI acts, some steps need approval</em></span></div><div class="z"><b>2%</b><span><i style="width:2%"></i><em>AI acts mostly alone</em></span></div></div></div>
+</div>
+</section>
+
+<style>
+.fine{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;padding:9px 0;align-items:center}.fine>b{font-size:18px;line-height:1.2}.fine>b small{display:block;font-weight:400}.fine>span{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;white-space:nowrap}.fine i{height:34px;background:var(--brown);flex:none}.fine.top i{background:var(--al)}.fine>p{grid-column:2;margin:0;font-size:16px;color:var(--soft)}
+@media(max-width:620px){.fine{grid-template-columns:1fr}.fine>p{grid-column:1}.fine>span{font-size:17px}}
+.st{display:grid;gap:clamp(22px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
+</style>
+<section id="fines">
+<h2>The biggest penalty so far is $8.97 billion</h2>
+<p><span>BNP Paribas pleaded guilty in 2014 to moving more than $8.8 billion through the US for clients in Sudan, Iran and Cuba, and hiding it. That was a sanctions case. The largest for anti-money laundering failures is Binance, which also broke sanctions.</span></p>
+<div id="usd" style="margin-top:26px"></div>
+<p class="s" style="margin-top:10px">Landmark US cases, total penalty including forfeiture, in US dollars. Checked December 2026. Bigger bank penalties exist, but for mortgage mis-selling before the 2008 crash, not financial crime.</p>
+<h2 style="font-size:32px;margin-top:52px">Closer to home</h2>
+<div id="inr" style="margin-top:14px"></div>
+<p class="s" style="margin-top:10px">Selected FIU-IND penalties, in ₹ crore, drawn on their own scale.</p>
+<div class="g" style="--w:300px"><div><h3>UAE</h3>In 2026 the central bank fined one foreign bank's branch AED 200 million, and fined its chief executive and head of compliance personally.</div><div><h3>UK</h3>NatWest was fined £264.8 million in 2021, the first criminal case the regulator brought over money laundering controls.</div></div>
+</section>
+
+<section id="lessons" class="sea">
+<h2>Most of these failures were ordinary ones</h2>
+<div class="st">
+<div><h3 data-ic="list">The data was incomplete</h3>Starling's system had checked customers against only a fraction of the sanctions list since 2017. It was found in 2023.</div>
+<div><h3 data-ic="eye">The system wasn't watching</h3>TD Bank left 92% of its transactions, about $18.3 trillion, outside automatic monitoring for six years.</div>
+<div><h3 data-ic="person">Staff spoke up and nothing happened</h3>NatWest cash staff raised concerns about a gold dealer whose cash came in bin bags. The account took £365m.</div>
+<div><h3 data-ic="send">Growth came first</h3>Binance's own compliance team warned its chief executive. He pleaded guilty and later went to prison for four months.</div>
+</div>
+</section>
+
+<style>
+#tx{width:100%;border-collapse:collapse}#tx td{padding:9px 8px;border-bottom:1px solid var(--line);font-size:16px}#tx td:last-child{text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}#tx td:first-child{white-space:nowrap;color:var(--soft)}#tx .f td{background:color-mix(in srgb,#d9b75f 34%,transparent)}#tx em{display:block;font-style:normal;color:var(--al);font-weight:600;font-size:14px}
+.ck{display:grid!important;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer;margin:0!important}.ck input{width:22px;height:22px;accent-color:var(--hot);margin:2px 0}.ck small{display:block;font-weight:400}
+</style>
+<section id="monitoring">
+<h2>Extra: no name on a list, and still something is wrong</h2>
+<p><span>Screening looks at names. <b>Transaction monitoring</b> looks at behaviour. This is an invented student account, with about ₹12,000 a month from part-time tutoring. Switch the rules on and off to see which payments each one catches.</span></p>
+<div class="lab">
+<div><div id="rl"></div><div class="out" id="mout" aria-live="polite"></div></div>
+<table id="tx"></table>
+</div>
+</section>
+
+<style>footer{background:var(--deep);color:#f1ecdf;padding:32px max(5vw,16px) 40px;font-size:15px}footer>*{max-width:1240px;margin-inline:auto}footer ul{columns:300px;padding:0;list-style:none;column-gap:36px}footer li{margin-bottom:8px;break-inside:avoid}footer a{color:#dcc07a}</style>
+<footer><h3>Sources</h3><ul id="src"></ul><p style="color:#b3c0b6">For teaching. Not legal advice. The names, accounts and payments in the labs are invented, and the scoring is a simplified version of what real engines do. Left and right arrow keys move between sections.</p></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+// ---- icons
+const IC={"deposit":"M12 3v10M8 9l4 4 4-4M4 15v5h16v-5","cash":"M3 7h18v10H3zM12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5M6 12h.01M18 12h.01","phone":"M7 3h10v18H7zM11 18h2","home":"M4 11l8-7 8 7v9H4zM10 20v-6h4v6","card":"M3 6h18v12H3zM3 10h18M7 15h4","id":"M3 5h18v14H3zM8.5 9a2 2 0 100 4 2 2 0 000-4M5.5 16q3-3 6 0M14 10h4M14 14h4","list":"M5 3h14v18H5zM8 8h8M8 12h8M8 16h5","stop":"M8 3h8l5 5v8l-5 5H8l-5-5V8zM8 12h8","eye":"M2 12q10-14 20 0q-10 14-20 0M12 9.5a2.5 2.5 0 100 5 2.5 2.5 0 000-5","flag":"M5 21V4h13l-3 4 3 4H5","person":"M12 4a4 4 0 100 8 4 4 0 000-8M4 21q1-7 8-7t8 7","building":"M5 21V3h10v18M15 9h4v12M3 21h18M8 7h4M8 11h4M8 15h4","ship":"M3 14h18l-3 6H6zM6 14V9h9v5M9 9V5h3v4","globe":"M12 3a9 9 0 100 18 9 9 0 000-18M3 12h18M12 3q-7 9 0 18M12 3q7 9 0 18","search":"M10 4a6 6 0 100 12 6 6 0 000-12M14.5 14.5L21 21","check":"M12 3a9 9 0 100 18 9 9 0 000-18M8 12l3 3 5-6","data":"M4 6q8-5 16 0q-8 5-16 0v12q8 5 16 0V6M4 12q8 5 16 0","swap":"M4 8h15l-4-4M20 16H5l4 4","refresh":"M20 11a8 8 0 00-14-4L4 9M4 4v5h5M4 13a8 8 0 0014 4l2-2M20 20v-5h-5","case":"M3 8h18v12H3zM9 8V4h6v4M3 13h18","send":"M3 11l18-8-7 18-3-7z","box":"M3 4h18v5H3zM5 9v11h14V9M10 13h4","star":"M12 3l2.7 6 6.300.6-4.8 4.300 1.400 6.300L12 17l-5.6 3.200 1.400-6.300L3 9.6 9.300 9z","ban":"M12 3a9 9 0 100 18 9 9 0 000-18M6 6l12 12","cloud":"M7 18h10a4 4 0 000-8 6 6 0 00-11-1 4.5 4.5 0 001 9","cube":"M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9","wheel":"M12 5a7 7 0 100 14 7 7 0 000-14M12 2v20M2 12h20M5 5l14 14M19 5L5 19","queue":"M3 8h5v8H3zM10 8h5v8h-5zM17 12h5M19 9l3 3-3 3","copy":"M8 8h12v12H8zM16 8V4H4v12h4","rocket":"M12 3q6 4 4 12H8Q6 7 12 3M8 13l-3 4h3M16 13l3 4h-3M10 18l2 3 2-3M12 8.5v2","chart":"M4 20V4M4 20h16M8 17v-5M12 17V8M16 17v-7","robot":"M5 9h14v10H5zM12 9V5M12 4h.01M9 13v1M15 13v1M9.5 17h5M2 13v3M22 13v3","link":"M10 14a4 4 0 010-5l3-3a4 4 0 016 6l-2 2M14 10a4 4 0 010 5l-3 3a4 4 0 01-6-6l2-2","net":"M12 4a2 2 0 100 4 2 2 0 000-4M5 16a2 2 0 100 4 2 2 0 000-4M19 16a2 2 0 100 4 2 2 0 000-4M11 8l-5 8M13 8l5 8M7 18h10","doc":"M6 3h9l4 4v14H6zM14 3v5h5M9 12h7M9 16h7"};
+document.querySelectorAll('[data-ic]').forEach(e=>e.insertAdjacentHTML('afterbegin',`<span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="${IC[e.dataset.ic]}"/></svg></span>`));
+$('ppause').onclick=()=>{const o=$('scene').classList.toggle('off');$('ppause').textContent=o?'Play':'Pause';$('ppause').setAttribute('aria-pressed',o)};
+// ---- matching engine
+const leet={0:'o',1:'i',3:'e',4:'a',5:'s','@':'a','$':'s'};
+const toks=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().split(/[\s,.;:\/()'’-]+/).map(w=>/[a-z]/.test(w)?w.replace(/[01345@$]/g,c=>leet[c]):w).filter(w=>w&&!['ltd','limited','mv','plc','inc'].includes(w));
+const lev=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+const sim=(a,b)=>1-lev(a,b)/Math.max(a.length,b.length,1);
+const way=(a,b)=>{let n=0,d=0;for(const x of a){n+=x.length*Math.max(...b.map(y=>sim(x,y)));d+=x.length}return n/d};
+const score=(q,e)=>q.length&&e.length?Math.round(100*Math.max(sim(q.join(''),e.join('')),(way(q,e)+way(e,q))/2)):0;
+const LIST=[['Viktor Dragomirov',1968],['Tariq Al Zahrawani',1974],['Isabel Cordova Reyes',1959],['Edmund Harcastle',1961],['Northgate Marine Trading Ltd',0,'company'],['MV Silver Heron',0,'ship']].map(([n,y,k])=>({n,y,k,t:toks(n)}));
+const best=(n,l=LIST)=>l.map(e=>({e,s:score(toks(n),e.t)})).sort((a,b)=>b.s-a.s);
+// ---- customer lab
+const PRE=[['Victor Dragomiroff',1968],['Zahrawani, Tarek El',1974],['V1kt0r Drag0mir0v',1968],['Isabel Reyes',2005],['Priya Nair',2004]];
+const BAD=['Victor Dragomiroff','Dragomirov Viktor','Tarek El-Zahrawani','Isabella Cordoba-Reyes','Edmond Hardcastle','North Gate Marine Trading'];
+const GOOD=['Isabel Reyes','Victoria Dragomir','Edward Hardcastle','Tariq Zaman','Karthik Raman','Isabel Cole','Northgate Dental Ltd','Priya Nair'];
+$('names').innerHTML=PRE.map((p,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${esc(p[0])}</button>`).join('');
+const lab=()=>{
+ const n=$('nm').value,y=+$('yob').value,t=+$('th').value,r=best(n),top=r[0];$('thv').value=t;
+ document.querySelectorAll('#names button').forEach((b,i)=>b.setAttribute('aria-pressed',PRE[i][0]===n));
+ $('hits').innerHTML=r.map(({e,s})=>`<div class="hit ${s>=t?'on':''}"><span>${esc(e.n)} <small>${e.k||'born '+e.y}</small></span><b>${s}</b><div class="bar"><i style="width:${s}%"></i><u style="left:${t===100?99.5:t}%"></u></div></div>`).join('');
+ let h,p;
+ if(!toks(n).length){h='Type a name';p='The engine needs something to compare.'}
+ else if(top.s<t){h='No alert';p=`The closest entry scores ${top.s}, below your setting of ${t}. The account opens.`+(top.s>=75?' Look at that name again. Would you be comfortable?':'')}
+ else if(top.e.k){h='Alert: account on hold';p=`This looks like a listed ${top.e.k}. An analyst checks registration details before anything moves.`}
+ else if(!y){h='Alert: account on hold';p=`${top.s} against ${esc(top.e.n)}. Add a year of birth to help decide.`}
+ else if(Math.abs(y-top.e.y)<=1){h='Alert, and the birth year fits';p=`${top.s} against ${esc(top.e.n)}, born ${top.e.y}. Escalate. If confirmed, the bank must freeze and report.`}
+ else{h='Alert, probably a false one';p=`${top.s} against ${esc(top.e.n)}, but that person was born in ${top.e.y}, not ${y}. An analyst can clear this, and someone had to wait.`}
+ $('verdict').innerHTML=`<h3>${h}</h3><p>${p}</p>`;
+ const m=BAD.filter(x=>best(x)[0].s<t),f=GOOD.filter(x=>best(x)[0].s>=t);
+ $('tp').textContent=`${BAD.length-m.length} of ${BAD.length}`;$('fp').textContent=`${f.length} of ${GOOD.length}`;
+ $('miss').textContent=m.length?'Missed: '+m.join(', '):'Nobody slipped through.';$('false').textContent=f.length?'Stopped: '+f.join(', '):'Nobody was stopped by mistake.';
+};
+$('names').onclick=e=>{const b=e.target.closest('button');if(b){[$('nm').value,$('yob').value]=PRE[b.dataset.i];lab()}};
+for(const i of['nm','yob','th'])$(i).addEventListener('input',lab);lab();
+// ---- payment lab
+const base=(o)=>({Sender:'Noyyal Cotton Exports','Sender address':'Coimbatore, India','Sender bank':'Example Bank India',Receiver:'Lindqvist Dyes AB','Receiver address':'Malmö, Sweden',Amount:'$48,200.00',Reference:'Invoice 20418 dyes',...o});
+const PAY=[
+['An ordinary invoice',base({}),'Two ordinary companies and nothing resembling the list. It goes through without a human ever seeing it.'],
+['A listed company, one letter off',base({Receiver:'Northgate Marin Trading','Receiver address':'Limassol, Cyprus',Reference:'Services March'}),'A single missing letter does not fool a fuzzy match. The money stays put while an analyst investigates.'],
+['A ship in the reference',base({Receiver:'Baltic Grain Services','Receiver address':'Gdynia, Poland',Reference:'Freight per vessel Silver Heron voyage 12'}),'Sender and receiver are both fine. The problem is the ship carrying the goods, and only the free text mentions it.'],
+['A jeweller with bad luck',base({Sender:'Heron Silver Jewellery',Reference:'Order 771 earrings'}),'A false alarm. The engine ignores word order, so a jeweller looks like a listed ship. A person clears it in a minute, times thousands a day.'],
+['The sender’s name removed',base({Sender:'One of our customers','Sender address':'Not provided',Receiver:'Baltic Grain Services','Receiver address':'Gdynia, Poland',Reference:'As agreed'}),'The most dangerous one. Nothing matches because someone upstream deleted the listed name, a practice called stripping. Good systems also flag missing information. Hiding sanctioned parties is what led to the record BNP Paribas case.']];
+const find=v=>{const w=v.split(/\s+/);let b={s:0};for(const e of LIST)for(let L=Math.max(1,e.t.length-1);L<=e.t.length+1;L++)for(let i=0;i+L<=w.length;i++){const s=score(toks(w.slice(i,i+L).join(' ')),e.t);if(s>b.s)b={s,e,i,L}}return b};
+$('pbtn').innerHTML=PAY.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
+const pay=i=>{let hold=0;const[,f,why]=PAY[i],w=i===4;
+ $('pay').innerHTML='<dl>'+Object.entries(f).map(([k,v])=>{const b=k==='Amount'?{s:0}:find(v);let h=esc(v);if(b.s>=88){hold=1;const x=v.split(/\s+/);h=esc(x.slice(0,b.i).join(' '))+` <mark>${esc(x.slice(b.i,b.i+b.L).join(' '))}</mark> `+esc(x.slice(b.i+b.L).join(' '))+`<span class="sm">scores ${b.s} against ${esc(b.e.n)}</span>`}return`<div><dt>${k}</dt><dd>${h}</dd></div>`}).join('')+'</dl>';
+ $('pout').innerHTML=`<h3>${hold?'Payment held':w?'Released, and that is the problem':'Payment released'}</h3><p>${why}</p>`;
+ document.querySelectorAll('#pbtn button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+$('pbtn').onclick=e=>{const b=e.target.closest('button');if(b)pay(+b.dataset.i)};pay(2);
+// ---- monitoring lab
+const TX=[[3,'Tutoring fees',6000],[4,'Groceries',-850],[5,'Transfer from an unknown person',95000],[5,'Crypto exchange',-90000],[6,'Hostel fees',-12000],[7,'Transfer from another unknown person',98000],[7,'Crypto exchange',-93000],[9,'Music streaming',-119],[10,'Cash paid in, branch A',49000],[10,'Cash paid in, branch B',49500],[10,'Cash paid in, branch C',48500],[11,'Transfer overseas',-141000]];
+const R=[
+['In and straight out','Large credits leave again within a day',45,()=>{const o=new Set;TX.forEach(([d,,a],i)=>{if(a>-20000)return;const c=TX.map((t,j)=>j).filter(j=>j<i&&TX[j][2]>0&&d-TX[j][0]<=1);if(c.reduce((s,j)=>s+TX[j][2],0)*.8<=-a){o.add(i);c.forEach(j=>o.add(j))}});return o}],
+['Just under the line','Three or more cash deposits just below ₹50,000 in one day',30,()=>{const c=TX.map((t,i)=>i).filter(i=>/^Cash/.test(TX[i][1])&&TX[i][2]>=45000&&TX[i][2]<50000);return new Set(c.length>2?c:[])}],
+['Out of character','A single payment more than three times normal monthly income',25,()=>new Set(TX.map((t,i)=>i).filter(i=>Math.abs(TX[i][2])>36000))]];
+$('rl').innerHTML=R.map((r,i)=>`<label class="ck" for="r${i}"><input type="checkbox" id="r${i}" ${i?'':'checked'}><span>${r[0]}<small>${r[1]}. Adds ${r[2]} risk points</small></span></label>`).join('');
+const gbp=a=>(a<0?'−':'+')+'₹'+Math.abs(a).toLocaleString('en-IN');
+const mon=()=>{let s=0;const why=TX.map(()=>[]);R.forEach((r,i)=>{if($('r'+i).checked){const h=r[3]();if(h.size)s+=r[2];h.forEach(j=>why[j].push(r[0]))}});
+ $('tx').innerHTML='<tbody>'+TX.map((t,i)=>`<tr class="${why[i].length?'f':''}"><td>${t[0]} Mar</td><td>${t[1]}${why[i].length?`<em>${why[i].join(', ')}</em>`:''}</td><td>${gbp(t[2])}</td></tr>`).join('')+'</tbody>';
+ $('mout').innerHTML=`<h3>Risk score ${s} of 100</h3><div class="bar" style="margin:12px 0 14px"><i style="width:${s}%;background:var(--al)"></i><u style="left:60%"></u></div><p>${s>=60?'Past the alert line at 60. An investigator would see a likely money mule, someone who moves money for criminals: strangers’ money arriving, a small cut kept, the rest gone the same day.':s?'Below the alert line at 60. One odd pattern alone is common, so nobody looks yet.':'No rules running. Every payment here looks normal to the bank.'}</p>`};
+$('rl').addEventListener('change',mon);mon();
+// ---- architecture routes
+const RT=[['Whole picture','','Follow the arrows from left to right','Anything with no match goes straight through. Only a match reaches a person, and every result is stored.'],
+['A new customer','c','A new customer applies','Their details are saved, then checked before the account opens. A false match is cleared by an analyst. A confirmed one is frozen and reported.'],
+['A payment','p','Someone sends a payment','The payment hub holds the money while the engine reads the message. No match, and it leaves almost at once. A match keeps it waiting for a person.'],
+['A sanctions list changes','u','A new name is added to a list','The government publishes it, a list company sends it on, and the bank loads it. Nobody has applied for anything, but every existing customer must be checked again, because someone who was fine yesterday may be sanctioned today.']];
+$('abtn').innerHTML=RT.map((r,i)=>`<button type="button" data-i="${i}">${r[0]}</button>`).join('');
+const route=i=>{const r=RT[i];document.querySelectorAll('#dia [data-r]').forEach(g=>{const on=!r[1]||g.dataset.r.split(' ').includes(r[1]);g.classList.toggle('off',!on);g.classList.toggle('on',!!r[1]&&on)});
+ $('asteps').innerHTML=`<h3>${r[2]}</h3><p>${r[3]}</p>`;document.querySelectorAll('#abtn button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
+$('abtn').onclick=e=>{const b=e.target.closest('button');if(b)route(+b.dataset.i)};route(0);
+// ---- infrastructure failover
+const fo=()=>{const d=$('inf').classList.contains('down');$('fail').textContent=d?'Bring site A back':'Switch off site A';$('fail').setAttribute('aria-pressed',d);$('iout').innerHTML=d?'<h3>Site A has failed, and customers notice nothing</h3><p>The queue sends every message to site B. Messages that were waiting are not lost, because the queue keeps them until they are collected.</p>':'<h3>Both sites are working</h3><p>The queue shares the messages between them. This is called active-active.</p>'};
+$('fail').onclick=()=>{$('inf').classList.toggle('down');fo()};fo();
+// ---- AI confidence lab
+const AL=Array.from({length:200},(_,i)=>{const u=(i*73+31)%200/200;return{c:i===57?88:i===143?42:Math.round(999-35*u-400*u**20)/10,t:i===57||i===143}});
+const agent=()=>{const t=+$('sure').value,rule=$('rule').checked;$('surev').value=t;let c=0,x=0;
+ $('cells').innerHTML=AL.map(a=>{const z=a.c>=t&&!(rule&&a.t);if(z){c++;if(a.t)x++}return`<i class="${a.t?z?'x':'t':z?'':'o'}"></i>`}).join('');
+ $('aout').innerHTML=`<h3>${c} closed by AI, ${200-c} for operators</h3><p>${x?'Too relaxed. A real match was closed by the machine, and nobody will see it. One mistake like this can mean a huge fine.':rule?'Both real matches reach a person whatever the slider says, because the safety rule comes first.':t>=99?'Very safe, but operators are busy again. The AI is barely helping.':'Both real matches reached a person, and operators have far less to read.'}</p>`};
+$('sure').addEventListener('input',agent);$('rule').addEventListener('change',agent);agent();
+// ---- fines
+const bars=(id,rows,c,u)=>{const m=rows[0][2];$(id).innerHTML=rows.map((r,i)=>`<div class="fine ${i||id!=='usd'?'':'top'}"><b>${r[0]}<small>${r[1]}</small></b><span><i style="width:${(r[2]/m*(id==='inr'?58:74)).toFixed(1)}%"></i>${c}${r[3]||r[2]}${u}</span><p>${r[4]}</p></div>`).join('')};
+bars('usd',[['BNP Paribas','2014, sanctions',8.97,0,'Moved money for sanctioned clients and concealed it'],['Binance','2023, laundering and sanctions',4.3,0,'Ran the largest crypto exchange without basic safeguards'],['TD Bank','2024, laundering',3.09,0,'First US bank to plead guilty to conspiracy to launder money'],['Danske Bank','2022, fraud on US banks',2.06,0,'Misled US banks about weak controls at its Estonian branch, which sent $160bn through them'],['HSBC','2012, laundering and sanctions',1.92,0,'Cartels used cash boxes cut to fit the teller windows in Mexico'],['Bank of America','October 2026, laundering and sanctions',1.21,0,'The newest: the third-largest penalty in US Treasury history']],'$','bn');
+bars('inr',[['Binance','2024, crypto exchange',18.82,0,'Served Indian customers without following the money laundering law'],['Paytm Payments Bank','2024',5.49,0,'Illegal gambling money passed through accounts at the bank'],['Union Bank of India','2024',.54,'0.54','Failures in checking and reporting suspicious accounts']],'₹',' crore');
+// ---- sources
+$('src').innerHTML=[
+['UNODC: money laundering overview','https://unodc.org/unodc/money-laundering/overview.html'],
+['FinCEN: history of anti-money laundering laws','https://www.fincen.gov/resources/history-anti-money-laundering-laws'],
+['FinCEN: our story, including the Patriot Act','https://www.fincen.gov/sites/default/files/shared/FincenOurStory.pdf'],
+['FATF: 20 years of the recommendations','https://www.cbr.ru/Content/Document/File/123954/20_years.pdf'],
+['PIB: India’s money laundering law takes effect, 2005','https://www.pib.gov.in/newsite/erelcontent.aspx?relid=9941'],
+['FIU-IND: about the unit','https://fiuindia.gov.in/files/About_FIU-IND/About_FIUIND.html'],
+['US Treasury: active sanctions programmes','https://ofac.treasury.gov/sanctions-programs-and-country-information'],
+['RBI: UN and Indian terrorist lists that banks must check','https://rbi.org.in/Scripts/BS_CircularIndexDisplay.aspx?Id=13695'],
+['Central Bank of the UAE: sanctions screening','https://centralbank.ae/en/our-operations/anti-money-laundering-aml/targeted-financial-sanctions/'],
+['OpenSanctions','https://www.opensanctions.org/'],
+['United Nations: Dawood Ibrahim listing','https://un.org/sc/suborg/en/sanctions/1267/aq_sanctions_list/summaries/individual/dawood-ibrahim-kaskar'],
+['OFAC: how often the US list changes','https://ofac.treasury.gov/faqs/topic/1631'],
+['LSEG: World-Check','https://lseg.com/world-check'],
+['Wikipedia: World-Check ownership','https://en.wikipedia.org/wiki/World-Check'],
+['Pulse 2.0: Dow Jones Risk and Compliance revenue','https://pulse2.com/news-corp-dow-jones-digital-revenue-reaches-82-as-risk-compliance-grows-20-and-wsj-digital-subscriptions-reach-4-3-million/'],
+['Swift: ISO 20022 and sanctions screening','https://www.swift.com/ja/node/309182'],
+['Fenergo: client lifecycle management','https://www.fenergo.com/client-lifecycle-management'],
+['LexisNexis Risk Solutions: Firco Continuity','https://risk.lexisnexis.com/global/en/products/firco-continuity'],
+['Swift: Alliance Access','https://www.swift.com/products/alliance-access'],
+['Swift: China Systems and Eximbills profile','https://www.swift.com/sites/default/files/files/swift_compatible_application_profilesheet2025_swiftgpi_1.pdf'],
+['Bank of England and FCA: AI in UK financial services 2026','https://www.bankofengland.co.uk/report/2026/artificial-intelligence-in-uk-financial-services-2026'],
+['RBI: guidance on responsible adoption of AI, December 2026','https://www.rbi.org.in/scripts/NotificationUser.aspx?Id=13782&Mode=0'],
+['US Justice Department: BNP Paribas','https://www.justice.gov/archives/opa/pr/bnp-paribas-sentenced-conspiring-violate-international-emergency-economic-powers-act-and'],
+['US Justice Department: Binance','https://www.justice.gov/archives/opa/pr/binance-and-ceo-plead-guilty-federal-charges-4b-resolution'],
+['US Justice Department: TD Bank','https://www.justice.gov/opa/pr/td-bank-pleads-guilty-bank-secrecy-act-and-money-laundering-conspiracy-violations-18b'],
+['ASIS: TD Bank total of $3.09bn','https://www.asisonline.org/security-management-magazine/latest-news/today-in-security/2024/october/TD-Bank-Pled-Guilty/'],
+['US Justice Department: Danske Bank','https://www.justice.gov/opa/pr/danske-bank-pleads-guilty-fraud-us-banks-multi-billion-dollar-scheme-access-us-financial'],
+['US Justice Department: HSBC','https://www.justice.gov/opa/speech/assistant-attorney-general-lanny-breuer-speaks-hsbc-press-conference'],
+['US Treasury: Bank of America','https://content.govdelivery.com/accounts/USTREAS/bulletins/42f08f9'],
+['FCA: NatWest','https://fca.org.uk/news/press-releases/natwest-fined-264.8million-anti-money-laundering-failures'],
+['FCA: Starling','https://www.fca.org.uk/news/press-releases/fca-fines-starling-bank-failings-financial-crime-systems-and-controls'],
+['FIU-IND: Binance order','https://fiuindia.gov.in/pdfs/judgements/Binance_Order_10_2024.pdf'],
+['Press Information Bureau: Paytm Payments Bank','https://pib.gov.in/PressReleasePage.aspx?PRID=2010719'],
+['FIU-IND: Union Bank of India order','https://fiuindia.gov.in/pdfs/judgements/UBI_Order_13_2024.pdf'],
+['Gulf News: AED 200 million UAE fine','https://gulfnews.com/amp/story/business%2Fbanking%2Fforeign-bank-branch-in-uae-fined-dh200-million-1.500729648']
+].map(s=>`<li><a href="${s[1]}">${s[0]}</a></li>`).join('');
+// ---- section nav
+const links=[...document.querySelectorAll('nav a')],secs=links.map(a=>$(a.hash.slice(1)));let cur=-1;
+const spot=()=>{let n=-1;secs.forEach((s,i)=>{if(s.getBoundingClientRect().top<160)n=i});if(n!==cur){cur=n;links.forEach((a,i)=>a.classList.toggle('on',i===n));if(n>=0){const v=links[0].parentNode;v.scrollLeft=links[n].offsetLeft-v.clientWidth/2+links[n].offsetWidth/2}}};
+addEventListener('scroll',spot,{passive:true});spot();
+addEventListener('keydown',e=>{if(e.target.matches('input')||e.metaKey||e.ctrlKey||e.altKey)return;const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(!d)return;e.preventDefault();const n=cur+d;(n<0?$('top'):secs[Math.min(n,secs.length-1)]).scrollIntoView()});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
