@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Introduction to anti-financial crime</title>
-<meta name="claude:search" content="A one-page beginner talk for college students in India on anti-financial crime: what banks do behind the scenes, sanctions, regulators, customer and transaction screening, the technology and cloud setup, AI agents that close alerts, and the biggest fines. Presenters scroll it on a shared screen, use live name and payment screening labs, and open real OpenSanctions searches. Styled like a survey map in deep green, ivory and gold. Also: AML, KYC and sanctions explainer, lecture page.">
+<meta name="claude:search" content="A one-page beginner talk for college students in India on anti-financial crime: what banks do behind the scenes, sanctions, regulators, customer and transaction screening, the technology and cloud setup, AI agents that close alerts, and the biggest fines. Presenters scroll it on a shared screen, use live name and payment screening labs, decide alerts on a sample operator screen with a Swift message, and open real OpenSanctions searches. Styled like a survey map in deep green, ivory and gold. Also: AML, KYC and sanctions explainer, lecture page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
@@ -59,7 +59,7 @@ h1{font-size:clamp(38px,5vw,60px);margin:0 0 18px}#top p{font-size:19px}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px)}
 nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:600;padding:13px 6px 10px;border-bottom:4px solid transparent}nav a.on{border-color:#dcc07a}
 </style>
-<nav aria-label="Sections"><a href="#bank">Banks</a><a href="#sanctions">Sanctions</a><a href="#rules">Rules</a><a href="#lists">Lists</a><a href="#why">Financial crime</a><a href="#customer">Customers</a><a href="#screening">Name lab</a><a href="#payments">Payments</a><a href="#live">Live search</a><a href="#architecture">Technology</a><a href="#products">Products</a><a href="#infra">Cloud</a><a href="#ai">AI</a><a href="#fines">Fines</a><a href="#monitoring">Extras</a></nav>
+<nav aria-label="Sections"><a href="#bank">Banks</a><a href="#sanctions">Sanctions</a><a href="#rules">Rules</a><a href="#lists">Lists</a><a href="#live">Live search</a><a href="#why">Financial crime</a><a href="#customer">Customers</a><a href="#payments">Payments</a><a href="#screening">Name lab</a><a href="#alerts">Alert screen</a><a href="#architecture">Technology</a><a href="#products">Products</a><a href="#infra">Cloud</a><a href="#ai">AI</a><a href="#fines">Fines</a><a href="#monitoring">Extras</a></nav>
 
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:30px}.two>div{background:var(--sea);padding:26px 28px}.two>div+div{background:var(--deep);color:#f1ecdf}.two ul{margin:0;padding-left:20px;font-size:19px}.two li{margin-bottom:8px}@media(max-width:700px){.two{grid-template-columns:1fr}}
@@ -150,6 +150,20 @@ nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:60
 </section>
 
 <style>
+.live{display:grid;gap:3px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}.live a{background:#f1ecdf;color:#16261f;text-decoration:none;padding:22px 20px;display:flex;flex-direction:column;gap:8px;font-size:16px}.live a:hover{background:#fff}.live b{font-size:23px;font-weight:800;line-height:1.15}.live u{margin-top:auto;font-weight:600}@media(max-width:760px){.live{grid-template-columns:1fr}}
+</style>
+<section id="live">
+<h2>Let's search the real lists</h2>
+<p><span>OpenSanctions is a public website that gathers sanctions lists from many official sources. Banks do this kind of search automatically. We can do it by hand.</span></p>
+<div class="live">
+<a href="https://www.opensanctions.org/search/?q=Dawood+Ibrahim" target="_blank" rel="noopener"><b data-ic="person">Dawood Ibrahim</b>A sanctioned person, on the UN, US, UK and Indian lists. Open the record and count the other names he is listed under.<u>Search a person</u></a>
+<a href="https://www.opensanctions.org/search/?q=Sberbank" target="_blank" rel="noopener"><b data-ic="building">Sberbank</b>A sanctioned company, Russia's largest bank. See how many related companies appear.<u>Search a company</u></a>
+<a href="https://www.opensanctions.org/search/?q=9524463" target="_blank" rel="noopener"><b data-ic="ship">Ship 9524463</b>A sanctioned vessel. Ships change name and flag, so we search by the permanent IMO number.<u>Search a vessel</u></a>
+</div>
+<div class="g" style="--w:300px"><div><h3 data-ic="eye">What to look at in a record</h3>Other names, birth date, nationality, which governments listed them, and when.</div><div><h3 data-ic="id">Same name is not the same person</h3>Thousands of people share common names. That is why banks compare the birth date and country before deciding anything.</div></div>
+</section>
+
+<style>
 .stage{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:36px;border-top:6px solid var(--hot)}.stage div{padding:26px 20px 0 0;position:relative}.stage div::before{content:"";position:absolute;top:-15px;left:0;width:24px;height:24px;border-radius:50%;background:var(--land);border:6px solid var(--hot)}.stage p{font-size:16px}
 @media(max-width:620px){.stage{grid-template-columns:1fr;border-top:0;border-left:6px solid var(--hot);margin-left:9px}.stage div{padding:0 0 14px 28px}.stage div::before{top:0;left:-15px}}
 </style>
@@ -224,6 +238,22 @@ nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:60
 </section>
 
 <style>
+#pay{background:var(--land);color:var(--ink);padding:10px 22px 18px;border-top:10px solid var(--ink)}#pay dl{margin:0}#pay dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}#pay dt{color:var(--soft);font-size:15px}#pay dd{margin:0;font-weight:600;overflow-wrap:anywhere}#pay mark{background:var(--al);color:light-dark(#fff,#16261f);padding:2px 5px}#pay .sm{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
+@media(max-width:480px){#pay dl div{grid-template-columns:1fr;gap:0}}
+#pbtn{flex-direction:column;align-items:stretch}#pbtn button{text-align:left}
+</style>
+<section id="payments" class="sea">
+<h2>Transaction screening: is this payment allowed to leave?</h2>
+<p><span>Suppose a Coimbatore textile company pays a supplier abroad. Cross-border payments usually travel as messages over a network called <b>Swift</b>, which links banks in more than 200 countries. Each bank on the way must check the message before passing it on.</span></p>
+<style>#sw{display:block;width:100%;margin-top:26px}#sw .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}#sw circle{fill:var(--land);stroke:var(--key);stroke-width:4}#sw .e{transform:translate(375px,30px);animation:sw 8s ease-in-out infinite both}@keyframes sw{0%,8%{transform:translate(125px,30px)}24%,34%{transform:translate(375px,30px)}50%,60%{transform:translate(625px,30px)}78%,96%{transform:translate(875px,30px)}100%{transform:translate(875px,30px);opacity:0}}@media(max-width:900px){#sw{display:none}}</style>
+<svg id="sw" viewBox="0 0 1000 60" aria-hidden="true"><path class="ln" d="M125 30H875"/><circle cx="125" cy="30" r="10"/><circle cx="375" cy="30" r="10"/><circle cx="625" cy="30" r="10"/><circle cx="875" cy="30" r="10"/><g class="e"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></svg>
+<ol class="chain" style="--n:4;margin-top:8px;margin-bottom:56px"><li><b data-ic="home">Company's bank in India</b>Screens the payment, then sends a Swift message</li><li class="k"><b data-ic="globe">Middle bank</b>Often in New York for dollars. Screens it again under US rules</li><li><b data-ic="home">Supplier's bank</b>Screens it once more when it arrives</li><li><b data-ic="cash">Supplier is paid</b>Only when every bank has cleared it</li></ol>
+<h2 style="font-size:32px">A payment carries far more than two names</h2>
+<p><span>The bank reads the whole message, not just the names: sender, receiver, their banks, addresses and even the free-text reference. Choose a payment to send. All parties are invented.</span></p>
+<div class="lab"><div><div class="row" id="pbtn"></div><div id="pout" class="out" aria-live="polite"></div></div><div id="pay"></div></div>
+</section>
+
+<style>
 .lab{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);margin-top:26px}@media(max-width:860px){.lab{grid-template-columns:minmax(0,1fr)}}
 .lab label{display:block;font-weight:600;margin-top:14px}.lab input[type=text],.lab input[type=number]{width:100%;min-height:48px;font-size:19px;padding:8px 12px;border:2px solid var(--ink);border-radius:4px;background:#0000;margin-top:4px}
 input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
@@ -231,7 +261,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 .bar{grid-column:1/-1;height:14px;background:var(--line);position:relative}.bar i{position:absolute;inset:0 auto 0 0;background:var(--soft)}.on .bar i{background:var(--al)}.bar u{position:absolute;top:-5px;bottom:-5px;width:3px;background:var(--ink)}
 .out{border-top:4px solid var(--ink);margin-top:18px;padding-top:14px}.out h3{font-size:26px}
 </style>
-<section id="screening" class="deep">
+<section id="screening">
 <h2>Try to get past the screening engine</h2>
 <p><span>Real names arrive misspelt, reordered or translated from another alphabet, so engines use fuzzy matching: a score for how alike two names are. Pick a name or type your own. The list is invented.</span></p>
 <div class="lab">
@@ -251,33 +281,34 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 </section>
 
 <style>
-#pay{background:var(--land);color:var(--ink);padding:10px 22px 18px;border-top:10px solid var(--ink)}#pay dl{margin:0}#pay dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}#pay dt{color:var(--soft);font-size:15px}#pay dd{margin:0;font-weight:600;overflow-wrap:anywhere}#pay mark{background:var(--al);color:light-dark(#fff,#16261f);padding:2px 5px}#pay .sm{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
-@media(max-width:480px){#pay dl div{grid-template-columns:1fr;gap:0}}
-#pbtn{flex-direction:column;align-items:stretch}#pbtn button{text-align:left}
+.con{color-scheme:light;--ink:#14243a;--soft:#51627a;--line:#ccd8e8;--land:#fff;--sea:#e3edfb;--key:#1f5fae;--al:#b3261e;--hot:#c27803;color:var(--ink);margin-top:26px;border:1px solid #16305a;border-radius:12px;overflow:hidden;background:#fff;font-size:16px;position:relative;box-shadow:0 24px 60px -12px #0b1b3473,0 4px 14px #0b1b3433}
+.con button{border-color:var(--key);color:#174a8b}.con button[aria-pressed=true]{background:var(--key);color:#fff}
+.dots{display:flex;gap:7px}.dots i{width:12px;height:12px;border-radius:50%;background:#8fb0dd}.dots i:first-child{background:#f0b23e}
+.cbar{background:#16305a;color:#fff;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:center;padding:10px 18px}.cbar b{font-size:17px}.cbar span{font-size:14px;color:#c3d3ec}.cbar span:last-child{margin-left:auto}
+.ctab{background:#f2f6fc;display:grid;grid-template-columns:1fr 1fr}.ctab button{border:0;border-bottom:4px solid var(--line);border-radius:0;min-height:52px;font-size:17px}.ctab button[aria-pressed=true]{background:none;color:inherit;border-color:var(--key)}
+.cin{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr)}
+.cq{border-right:2px solid var(--line);padding:16px 0}.cq h4,.cm h4{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}.cq h4{padding:0 16px}
+.cq div{padding:10px 16px;border-left:5px solid transparent;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;line-height:1.35}.cq .now{border-left-color:var(--al);background:var(--sea)}.cq small{grid-column:1/-1}
+.cm{padding:18px 22px 22px}.ch{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px}.ch strong{font-size:22px;line-height:1.2}.tag{background:var(--al);color:light-dark(#fff,#16261f);font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px}.ch span:last-child{margin-left:auto;font-size:14px;color:var(--soft)}
+.duo{width:100%;border-collapse:collapse}.duo th,.duo td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);line-height:1.35}.duo thead th{font-size:14px;font-weight:600;color:var(--soft)}.duo tbody th{font-weight:400;color:var(--soft);width:19%}.duo td{font-weight:600}
+.v{white-space:nowrap}.v::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--c)}.v.s{--c:var(--al)}.v.d{--c:var(--key)}.v.m{--c:var(--hot)}.v{font-size:inherit!important;color:inherit!important}
+.mt{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.mt button{font-size:14px;padding:6px 12px}
+.sw{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#101d33;color:#e4ecf9;border-radius:6px;padding:12px 16px;margin-bottom:22px}.sw div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:0 18px;padding:3px 0}.sw code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.sw span{font:14px/1.6 Overpass,"Segoe UI",sans-serif;color:#b4c4de}.sw mark{background:#e0794f;color:#16261f;font-weight:700;padding:1px 4px;border-radius:2px}
+.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.act button{flex:1 1 180px;min-height:52px}
+#cout{border-top:4px solid var(--ink);margin-top:18px;padding-top:14px;min-height:112px}#cout h3{font-size:22px}
+@media(max-width:860px){.cin{grid-template-columns:minmax(0,1fr)}.cq{display:none}.cm{padding:16px 14px}.sw{padding:10px 12px;font-size:13px}.sw div{grid-template-columns:minmax(0,1fr)}.sw span{line-height:1.3}.cbar span:last-child,.ch span:last-child{margin-left:0}}
+@media(max-width:560px){.duo{font-size:14px}.duo thead{display:none}.duo tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.duo tbody th{width:auto;grid-column:1}.duo th,.duo td{border:0;padding:0}.duo .vv{grid-column:2;grid-row:1;text-align:right}.duo td[data-l]::before{content:attr(data-l);display:block;font-weight:400;font-size:13px;color:var(--soft)}}
 </style>
-<section id="payments" class="sea">
-<h2>Transaction screening: is this payment allowed to leave?</h2>
-<p><span>Suppose a Coimbatore textile company pays a supplier abroad. Cross-border payments usually travel as messages over a network called <b>Swift</b>, which links banks in more than 200 countries. Each bank on the way must check the message before passing it on.</span></p>
-<style>#sw{display:block;width:100%;margin-top:26px}#sw .ln{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-dasharray:2 9;stroke-linecap:round}#sw circle{fill:var(--land);stroke:var(--key);stroke-width:4}#sw .e{transform:translate(375px,30px);animation:sw 8s ease-in-out infinite both}@keyframes sw{0%,8%{transform:translate(125px,30px)}24%,34%{transform:translate(375px,30px)}50%,60%{transform:translate(625px,30px)}78%,96%{transform:translate(875px,30px)}100%{transform:translate(875px,30px);opacity:0}}@media(max-width:900px){#sw{display:none}}</style>
-<svg id="sw" viewBox="0 0 1000 60" aria-hidden="true"><path class="ln" d="M125 30H875"/><circle cx="125" cy="30" r="10"/><circle cx="375" cy="30" r="10"/><circle cx="625" cy="30" r="10"/><circle cx="875" cy="30" r="10"/><g class="e"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></svg>
-<ol class="chain" style="--n:4;margin-top:8px;margin-bottom:56px"><li><b data-ic="home">Company's bank in India</b>Screens the payment, then sends a Swift message</li><li class="k"><b data-ic="globe">Middle bank</b>Often in New York for dollars. Screens it again under US rules</li><li><b data-ic="home">Supplier's bank</b>Screens it once more when it arrives</li><li><b data-ic="cash">Supplier is paid</b>Only when every bank has cleared it</li></ol>
-<h2 style="font-size:32px">A payment carries far more than two names</h2>
-<p><span>The bank reads the whole message, not just the names: sender, receiver, their banks, addresses and even the free-text reference. Choose a payment to send. All parties are invented.</span></p>
-<div class="lab"><div><div class="row" id="pbtn"></div><div id="pout" class="out" aria-live="polite"></div></div><div id="pay"></div></div>
-</section>
-
-<style>
-.live{display:grid;gap:3px;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:28px}.live a{background:#f1ecdf;color:#16261f;text-decoration:none;padding:22px 20px;display:flex;flex-direction:column;gap:8px;font-size:16px}.live a:hover{background:#fff}.live b{font-size:23px;font-weight:800;line-height:1.15}.live u{margin-top:auto;font-weight:600}@media(max-width:760px){.live{grid-template-columns:1fr}}
-</style>
-<section id="live" class="deep">
-<h2>Let's search the real lists</h2>
-<p><span>OpenSanctions is a public website that gathers sanctions lists from many official sources. Banks do this kind of search automatically. We can do it by hand.</span></p>
-<div class="live">
-<a href="https://www.opensanctions.org/search/?q=Dawood+Ibrahim" target="_blank" rel="noopener"><b data-ic="person">Dawood Ibrahim</b>A sanctioned person, on the UN, US, UK and Indian lists. Open the record and count the other names he is listed under.<u>Search a person</u></a>
-<a href="https://www.opensanctions.org/search/?q=Sberbank" target="_blank" rel="noopener"><b data-ic="building">Sberbank</b>A sanctioned company, Russia's largest bank. See how many related companies appear.<u>Search a company</u></a>
-<a href="https://www.opensanctions.org/search/?q=9524463" target="_blank" rel="noopener"><b data-ic="ship">Ship 9524463</b>A sanctioned vessel. Ships change name and flag, so we search by the permanent IMO number.<u>Search a vessel</u></a>
+<section id="alerts" class="deep">
+<h2>Sit in the operator's chair</h2>
+<p><span>When the engine finds a match, a person at the bank sees a screen like this. Open each alert, compare the details, and decide.</span></p>
+<div class="con" id="con">
+<div class="cbar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><b>Alert desk</b><span>Sample screen, all details invented</span><span>Signed in: Operator 1</span></div>
+<div class="ctab" id="ctab"><button type="button" data-k="0">Customer alert</button><button type="button" data-k="1">Payment alert</button></div>
+<div class="cin"><div class="cq" id="cq"></div>
+<div class="cm"><div class="ch" id="ch"></div><div id="cmsg"></div><h4>Compare side by side</h4><table class="duo" id="duo"></table>
+<div class="act" id="act"></div><div id="cout" aria-live="polite"></div></div></div>
 </div>
-<div class="g" style="--w:300px"><div><h3 data-ic="eye">What to look at in a record</h3>Other names, birth date, nationality, which governments listed them, and when.</div><div><h3 data-ic="id">Same name is not the same person</h3>Thousands of people share common names. That is why banks compare the birth date and country before deciding anything.</div></div>
 </section>
 
 <style>
@@ -560,6 +591,35 @@ const pay=i=>{let hold=0;const[,f,why]=PAY[i],w=i===4;
  $('pout').innerHTML=`<h3>${hold?'Payment held':w?'Released, and that is the problem':'Payment released'}</h3><p>${why}</p>`;
  document.querySelectorAll('#pbtn button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
 $('pbtn').onclick=e=>{const b=e.target.closest('button');if(b)pay(+b.dataset.i)};pay(2);
+// ---- operator screen
+const CS=[
+{id:'C-1042',q:[['Isabel Reyes','new customer'],['Edmond Hardcastle','new customer'],['Victor Dragomiroff','nightly recheck'],['North Gate Marine Trading','new customer']],who:'Isabel Reyes',st:'Account on hold',info:'New customer, branch in Coimbatore',l:['Customer','Sanctions list entry'],
+rows:[['Name','Isabel Reyes','Isabel Cordova Reyes','s','Similar'],['Date of birth','14 Mar 2005','2 Sep 1959','d','Different'],['Nationality','Indian','Spanish','d','Different'],['Occupation','Student','Arms broker','d','Different'],['ID document','Aadhaar checked','Passport only','d','Different']],
+out:[['Right decision: a false match','Only the name is similar. She is about 45 years younger, from another country, with a different document. You write down the reason, and her account opens.'],
+['Safe, but not needed','A second reviewer will look and close it. Meanwhile an honest student waits, and the queue grows.'],
+['You already have enough','Date of birth, nationality and document all differ. Asking for more only delays her.']]},
+{id:'P-7731',q:[['Silver Heron','payment, USD 48,200'],['Heron Silver Jewellery','payment, USD 2,150'],['Northgate Marin Trading','payment, USD 19,000'],['Edmund Harcastel','payment, USD 640']],who:'Silver Heron',st:'Payment on hold',info:'Outgoing payment, must be decided today',l:['Payment message','Sanctions list entry'],
+rows:[['Name','Silver Heron','MV Silver Heron','s','Same'],['Type','Vessel, in the free text','Vessel','s','Same'],['Goods or cargo','Freight, voyage 12','Banned cargo','m','Unclear'],['Ship number (IMO)','Not in the message','On the list entry','m','Missing'],['Sender and receiver','Two ordinary companies','No link known','d','No match']],
+out:[['Dangerous: the money has left','The name is the same and it is a ship. Without the ship number, nobody can say it is a different one. The bank may have just paid for a banned voyage.'],
+['Right decision: pass it up','The payment stays frozen on the spot. A second reviewer confirms the ship, the bank blocks the payment and reports it to the authorities.'],
+['Also right: ask first','The payment stays on hold while the bank asks for the ship number. Same number as the list: block and report. A different ship: release it.']]}];
+const MSG=[['Old style: MT103',[[':20:NCE270106007','Reference of this payment'],[':23B:CRED','A normal customer payment'],[':32A:270106USD48200,00','Date, currency, amount'],[':50K:/000111222333\nNOYYAL COTTON EXPORTS\nCOIMBATORE, INDIA','Who is paying'],[':52D:EXAMPLE BANK INDIA','Their bank'],[':59:/000444555666\nBALTIC GRAIN SERVICES\nGDYNIA, POLAND','Who gets paid'],[':70:FREIGHT PER VESSEL\n[SILVER HERON] VOYAGE 12','What it is for: the match is here'],[':71A:SHA','Fees are shared']]],
+['Today: ISO 20022',[['<MsgId>NCE270106007</MsgId>','Reference of this payment'],['<IntrBkSttlmAmt Ccy="USD">48200.00</IntrBkSttlmAmt>','Currency and amount'],['<IntrBkSttlmDt>2027-01-06</IntrBkSttlmDt>','Date'],['<Dbtr>\n  <Nm>Noyyal Cotton Exports</Nm>\n  <TwnNm>Coimbatore</TwnNm> <Ctry>IN</Ctry>\n</Dbtr>','Who is paying'],['<Cdtr>\n  <Nm>Baltic Grain Services</Nm>\n  <TwnNm>Gdynia</TwnNm> <Ctry>PL</Ctry>\n</Cdtr>','Who gets paid'],['<RmtInf>\n  <Ustrd>Freight per vessel [Silver Heron] voyage 12</Ustrd>\n</RmtInf>','What it is for: the match is here']]]];
+let ck=0,cf=0;
+const msg=()=>{$('cmsg').innerHTML=ck?`<h4>The Swift message</h4><div class="mt">${MSG.map((m,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===cf}">${m[0]}</button>`).join('')}</div><div class="sw">${MSG[cf][1].map(([c,t])=>`<div><code>${esc(c).replace('[','<mark>').replace(']','</mark>')}</code><span>${t}</span></div>`).join('')}</div>${cf?'<p class="s">Shortened. Banks moved cross-border payments to this format in November 2025.</p>':'<p class="s">Shortened. Compact, and still a good way to learn how a payment message works.</p>'}`:''};
+const desk=k=>{ck=k;const a=CS[k];document.querySelectorAll('#ctab button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ const sc=best(a.who)[0].s;
+ $('cq').innerHTML='<h4>Waiting: '+a.q.length+' alerts</h4>'+a.q.map(([n,t],i)=>`<div class="${i?'':'now'}"><b>${esc(n)}</b><b>${best(n)[0].s}</b><small>${t}</small></div>`).join('');
+ $('ch').innerHTML=`<strong>${esc(a.who)}</strong><span class="tag">${a.st}</span><span>Score <b>${sc}</b> of 100</span><span>Alert ${a.id}. ${a.info}</span>`;
+ msg();
+ $('duo').innerHTML=`<thead><tr><th></th><th>${a.l[0]}</th><th>${a.l[1]}</th><th>Result</th></tr></thead><tbody>`+a.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td data-l="${a.l[0]}">${r[1]}</td><td data-l="${a.l[1]}">${r[2]}</td><td class="vv"><span class="v ${r[3]}">${r[4]}</span></td></tr>`).join('')+'</tbody>';
+ $('act').innerHTML=['False match: release','Possible real match: pass it up','Ask for more information'].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+ $('cout').innerHTML='<h3>What would you do?</h3><p>Choose one of the three buttons.</p>'};
+$('ctab').onclick=e=>{const b=e.target.closest('button');if(b)desk(+b.dataset.k)};
+$('cmsg').onclick=e=>{const b=e.target.closest('button');if(b){cf=+b.dataset.f;msg();$('cmsg').querySelector(`[data-f="${cf}"]`).focus()}};
+const pick=b=>{const o=CS[ck].out[b.dataset.i];document.querySelectorAll('#act button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cout').innerHTML=`<h3>${o[0]}</h3><p>${o[1]}</p>`};
+$('act').onclick=e=>{const b=e.target.closest('button');if(b)pick(b)};
+desk(0);
 // ---- monitoring lab
 const TX=[[3,'Tutoring fees',6000],[4,'Groceries',-850],[5,'Transfer from an unknown person',95000],[5,'Crypto exchange',-90000],[6,'Hostel fees',-12000],[7,'Transfer from another unknown person',98000],[7,'Crypto exchange',-93000],[9,'Music streaming',-119],[10,'Cash paid in, branch A',49000],[10,'Cash paid in, branch B',49500],[10,'Cash paid in, branch C',48500],[11,'Transfer overseas',-141000]];
 const R=[
