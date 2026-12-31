@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Introduction to anti-financial crime</title>
-<meta name="claude:search" content="A one-page beginner talk for college students in India on anti-financial crime: what banks do behind the scenes, sanctions, regulators, customer and transaction screening, the technology and cloud setup, AI agents that close alerts, and the biggest fines. Presenters scroll it on a shared screen, use live name and payment screening labs, decide alerts on a sample operator screen with a Swift message, and open real OpenSanctions searches. Styled like a survey map in deep green, ivory and gold. Also: AML, KYC and sanctions explainer, lecture page.">
+<meta name="claude:search" content="A one-page beginner talk for college students in India on anti-financial crime: what banks do behind the scenes, sanctions, regulators, customer and transaction screening, the technology and cloud setup, AI agents that close alerts, and the biggest fines. Presenters scroll it on a shared screen, try a live name screening lab, decide alerts on a sample operator screen with a Swift message, and open real OpenSanctions searches. Styled like a survey map in deep green, ivory and gold. Also: AML, KYC and sanctions explainer, lecture page.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&family=Source+Serif+4:opsz,wght@8..60,600&display=swap">
 <style>
@@ -254,9 +254,8 @@ nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:60
 </section>
 
 <style>
-#pay{background:var(--land);color:var(--ink);padding:10px 22px 18px;border-top:10px solid var(--ink)}#pay dl{margin:0}#pay dl div{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}#pay dt{color:var(--soft);font-size:15px}#pay dd{margin:0;font-weight:600;overflow-wrap:anywhere}#pay mark{background:var(--al);color:light-dark(#fff,#16261f);padding:2px 5px}#pay .sm{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
-@media(max-width:480px){#pay dl div{grid-template-columns:1fr;gap:0}}
-#pbtn{flex-direction:column;align-items:stretch}#pbtn button{text-align:left}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:14px}.sig>div{background:var(--land);padding:24px 26px;text-align:center;border-top:8px solid var(--c)}.sig>div:first-child{--c:#c0392b}.sig>div:last-child{--c:#dcaa3c}.sig i{display:block;width:44px;height:44px;border-radius:50%;background:var(--c);margin:0 auto 12px;box-shadow:0 0 0 7px color-mix(in srgb,var(--c) 25%,transparent)}.sig h3{font-size:23px;margin-top:20px}@media(max-width:700px){.sig{grid-template-columns:minmax(0,1fr)}}
+.kinds>div{display:flex;flex-direction:column;align-items:center}.kinds p{flex:1}.kinds .scr{font-weight:800;font-size:14px;padding:4px 12px;border-radius:4px;border:2px solid var(--k);min-height:0;margin:0}.kinds .y{--k:var(--key);background:var(--key);color:light-dark(#fff,#16261f)}.kinds .m{--k:var(--hot);color:var(--hot)}.kinds .n{--k:var(--soft);color:var(--soft)}
 </style>
 <section id="payments" class="sea">
 <h2>Transaction screening: is this payment allowed to leave?</h2>
@@ -265,8 +264,31 @@ nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:60
 <svg id="sw" viewBox="0 0 1000 60" aria-hidden="true"><path class="ln" d="M125 30H875"/><circle cx="125" cy="30" r="10"/><circle cx="375" cy="30" r="10"/><circle cx="625" cy="30" r="10"/><circle cx="875" cy="30" r="10"/><g class="e"><g transform="translate(-19 -13)"><rect width="38" height="26" rx="3" fill="#dcc07a" stroke="#16261f" stroke-width="2"/><path d="M1 2l18 13L37 2" fill="none" stroke="#16261f" stroke-width="2"/></g></g></svg>
 <ol class="chain" style="--n:4;margin-top:8px;margin-bottom:56px"><li><b data-ic="home">Company's bank in India</b>Screens the payment, then sends a Swift message</li><li class="k"><b data-ic="globe">Middle bank</b>Often in New York for dollars. Screens it again under US rules</li><li><b data-ic="home">Supplier's bank</b>Screens it once more when it arrives</li><li><b data-ic="cash">Supplier is paid</b>Only when every bank has cleared it</li></ol>
 <h2 style="font-size:32px">A payment carries far more than two names</h2>
-<p><span>The bank reads the whole message, not just the names: sender, receiver, their banks, addresses and even the free-text reference. Choose a payment to send. All parties are invented.</span></p>
-<div class="lab"><div><div class="row" id="pbtn"></div><div id="pout" class="out" aria-live="polite"></div></div><div id="pay"></div></div>
+<p><span>The bank reads the whole message, not just the names: sender, receiver, their banks, addresses and even the free-text reference.</span></p>
+<h2 style="font-size:32px;margin-top:56px">Not every payment is screened</h2>
+<p><span>Sending money abroad is only one way to pay. These are common too, and many of them are not checked against the list one by one.</span></p>
+<div class="parts kinds">
+<div><b data-ic="ship">Letters of credit</b><p>A bank promises to pay a seller abroad once the goods are shipped</p><span class="scr y">Screened</span></div>
+<div><b data-ic="chart">Buying shares</b><p>You buy a small part of a company, and that company could be on a list</p><span class="scr m">It depends</span></div>
+<div><b data-ic="building">Salaries</b><p>An employer pays hundreds of people in one go</p><span class="scr m">It depends</span></div>
+<div><b data-ic="phone">UPI</b><p>Scan a shop’s QR code, or pay a friend in seconds</p><span class="scr n">Often not screened</span></div>
+<div><b data-ic="card">Card payments</b><p>Tap or type your card in a shop or online</p><span class="scr n">Often not screened</span></div>
+<div><b data-ic="refresh">Auto-pay</b><p>Loan EMIs, phone bills and subscriptions leave by themselves</p><span class="scr n">Often not screened</span></div>
+<div><b data-ic="doc">Cheques</b><p>A signed paper promise, still used for rent and fees</p><span class="scr n">Often not screened</span></div>
+<div><b data-ic="cash">Cash</b><p>Paid in at a branch or taken out at an ATM. There is no message to read</p><span class="scr n">Not screened</span></div>
+</div>
+<div class="g" style="--w:300px">
+<div><h3 data-ic="check">Why skip some?</h3>Inside one country, both people are usually customers of banks that follow the same rules. Both were checked when they joined and are checked again and again. Checking every tea-shop payment too would add little.</div>
+<div><h3 data-ic="eye">Skipped is not ignored</h3>Banks still watch these payments for strange patterns, such as many cash deposits just below a limit.</div>
+<div><h3 data-ic="globe">Europe wrote this into law</h3>For instant euro payments, banks check their own customers against the EU list at least once a day, instead of checking every payment against it.</div>
+</div>
+<p class="s" style="margin-top:22px">The general picture. Each bank decides by risk, and the rules differ from country to country.</p>
+<h2 style="font-size:32px;margin-top:56px">What if the match is real?</h2>
+<p><span>It depends on why the person is on a list.</span></p>
+<div class="sig">
+<div><i aria-hidden="true"></i><h3>On a sanctions list: stop</h3><p>Once the match is confirmed, the bank stops dealing with the customer. Their money is frozen, not handed back, and the authorities are told.</p><small>FIU-IND and the Home Ministry in India, OFSI in the UK</small></div>
+<div><i aria-hidden="true"></i><h3>A politically exposed person: watch closely</h3><p>A PEP is someone in a powerful public job, such as a minister, or their close family. Being one is not a crime, and they can keep the account. But they could be offered bribes, so a senior manager approves them and the bank watches the account closely.</p><small>If a PEP is also on a sanctions list, the bank stops</small></div>
+</div>
 </section>
 
 <style>
@@ -577,21 +599,6 @@ const lab=()=>{
 };
 $('names').onclick=e=>{const b=e.target.closest('button');if(b){[$('nm').value,$('yob').value]=PRE[b.dataset.i];lab()}};
 for(const i of['nm','yob','th'])$(i).addEventListener('input',lab);lab();
-// ---- payment lab
-const base=(o)=>({Sender:'Noyyal Cotton Exports','Sender address':'Coimbatore, India','Sender bank':'Example Bank India',Receiver:'Lindqvist Dyes AB','Receiver address':'Malmö, Sweden',Amount:'$48,200.00',Reference:'Invoice 20418 dyes',...o});
-const PAY=[
-['An ordinary invoice',base({}),'Two ordinary companies and nothing resembling the list. It goes through without a human ever seeing it.'],
-['A listed company, one letter off',base({Receiver:'Northgate Marin Trading','Receiver address':'Limassol, Cyprus',Reference:'Services March'}),'A single missing letter does not fool a fuzzy match. The money stays put while an analyst investigates.'],
-['A ship in the reference',base({Receiver:'Baltic Grain Services','Receiver address':'Gdynia, Poland',Reference:'Freight per vessel Silver Heron voyage 12'}),'Sender and receiver are both fine. The problem is the ship carrying the goods, and only the free text mentions it.'],
-['A jeweller with bad luck',base({Sender:'Heron Silver Jewellery',Reference:'Order 771 earrings'}),'A false alarm. The engine ignores word order, so a jeweller looks like a listed ship. A person clears it in a minute, times thousands a day.'],
-['The sender’s name removed',base({Sender:'One of our customers','Sender address':'Not provided',Receiver:'Baltic Grain Services','Receiver address':'Gdynia, Poland',Reference:'As agreed'}),'The most dangerous one. Nothing matches because someone upstream deleted the listed name, a practice called stripping. Good systems also flag missing information. Hiding sanctioned parties is what led to the record BNP Paribas case.']];
-const find=v=>{const w=v.split(/\s+/);let b={s:0};for(const e of LIST)for(let L=Math.max(1,e.t.length-1);L<=e.t.length+1;L++)for(let i=0;i+L<=w.length;i++){const s=score(toks(w.slice(i,i+L).join(' ')),e.t);if(s>b.s)b={s,e,i,L}}return b};
-$('pbtn').innerHTML=PAY.map((p,i)=>`<button type="button" data-i="${i}">${p[0]}</button>`).join('');
-const pay=i=>{let hold=0;const[,f,why]=PAY[i],w=i===4;
- $('pay').innerHTML='<dl>'+Object.entries(f).map(([k,v])=>{const b=k==='Amount'?{s:0}:find(v);let h=esc(v);if(b.s>=88){hold=1;const x=v.split(/\s+/);h=esc(x.slice(0,b.i).join(' '))+` <mark>${esc(x.slice(b.i,b.i+b.L).join(' '))}</mark> `+esc(x.slice(b.i+b.L).join(' '))+`<span class="sm">scores ${b.s} against ${esc(b.e.n)}</span>`}return`<div><dt>${k}</dt><dd>${h}</dd></div>`}).join('')+'</dl>';
- $('pout').innerHTML=`<h3>${hold?'Payment held':w?'Released, and that is the problem':'Payment released'}</h3><p>${why}</p>`;
- document.querySelectorAll('#pbtn button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
-$('pbtn').onclick=e=>{const b=e.target.closest('button');if(b)pay(+b.dataset.i)};pay(2);
 // ---- operator screen: rows are [field, ours, list entry, s=same m=missing d=different, result]; out follows the three buttons
 const DESK=[{l:['Customer','Sanctions list entry'],st:'Account on hold',a:[
 {n:'Isabel Reyes',t:'new customer',id:'C-1042',info:'New customer, branch in Coimbatore',rows:[['Name','Isabel Reyes','Isabel Cordova Reyes','s','Similar'],['Date of birth','14 Mar 2005','2 Sep 1959','d','Different'],['Nationality','Indian','Spanish','d','Different'],['Occupation','Student','Arms broker','d','Different'],['ID document','Aadhaar checked','Passport only','d','Different']],
@@ -681,6 +688,10 @@ $('src').innerHTML=[
 ['Central Bank of the UAE: sanctions screening','https://centralbank.ae/en/our-operations/anti-money-laundering-aml/targeted-financial-sanctions/'],
 ['OpenSanctions','https://www.opensanctions.org/'],
 ['United Nations: Dawood Ibrahim listing','https://un.org/sc/suborg/en/sanctions/1267/aq_sanctions_list/summaries/individual/dawood-ibrahim-kaskar'],
+['UK government: what to do with a sanctioned customer','https://www.gov.uk/government/publications/cyber-sanctions-guidance/cyber-sanctions-guidance'],
+['RBI: accounts of politically exposed persons','https://website.rbi.org.in/documents/87730/39016390/MDKYC17102023_Annexure.pdf'],
+['Wolfsberg Group: guidance on sanctions screening','https://wolfsberg-group.org/news/publication-of-guidance-on-sanctions-screening/'],
+['European Central Bank: Instant Payments Regulation','https://www.ecb.europa.eu/paym/retail/instant_payments/html/instant_payments_regulation.ff.html'],
 ['OFAC: how often the US list changes','https://ofac.treasury.gov/faqs/topic/1631'],
 ['LSEG: World-Check','https://lseg.com/world-check'],
 ['Wikipedia: World-Check ownership','https://en.wikipedia.org/wiki/World-Check'],
