@@ -59,7 +59,7 @@ h1{font-size:clamp(38px,5vw,60px);margin:0 0 18px}#top p{font-size:19px}
 nav{position:sticky;top:0;z-index:5;background:var(--deep);display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw - 12px,4px)}
 nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:600;padding:13px 6px 10px;border-bottom:4px solid transparent}nav a.on{border-color:#dcc07a}
 </style>
-<nav aria-label="Sections"><a href="#bank">Banks</a><a href="#sanctions">Sanctions</a><a href="#rules">Rules</a><a href="#lists">Lists</a><a href="#live">Live search</a><a href="#why">Financial crime</a><a href="#customer">Customers</a><a href="#payments">Payments</a><a href="#screening">Name lab</a><a href="#alerts">Alert screen</a><a href="#architecture">Technology</a><a href="#products">Products</a><a href="#infra">Cloud</a><a href="#ai">AI</a><a href="#fines">Fines</a><a href="#monitoring">Extras</a></nav>
+<nav aria-label="Sections"><a href="#bank">Banks</a><a href="#sanctions">Sanctions</a><a href="#rules">Rules</a><a href="#lists">Lists</a><a href="#live">Live search</a><a href="#fines">Fines</a><a href="#why">Financial crime</a><a href="#customer">Customers</a><a href="#payments">Payments</a><a href="#screening">Name lab</a><a href="#alerts">Alert screen</a><a href="#architecture">Technology</a><a href="#products">Products</a><a href="#infra">Cloud</a><a href="#ai">AI</a><a href="#lessons">Lessons</a><a href="#monitoring">Extras</a></nav>
 
 <style>
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;margin-top:30px}.two>div{background:var(--sea);padding:26px 28px}.two>div+div{background:var(--deep);color:#f1ecdf}.two ul{margin:0;padding-left:20px;font-size:19px}.two li{margin-bottom:8px}@media(max-width:700px){.two{grid-template-columns:1fr}}
@@ -161,6 +161,22 @@ nav a{flex:none;color:#f1ecdf;text-decoration:none;font-size:15px;font-weight:60
 <a href="https://www.opensanctions.org/search/?q=9524463" target="_blank" rel="noopener"><b data-ic="ship">Ship 9524463</b>A sanctioned vessel. Ships change name and flag, so we search by the permanent IMO number.<u>Search a vessel</u></a>
 </div>
 <div class="g" style="--w:300px"><div><h3 data-ic="eye">What to look at in a record</h3>Other names, birth date, nationality, which governments listed them, and when.</div><div><h3 data-ic="id">Same name is not the same person</h3>Thousands of people share common names. That is why banks compare the birth date and country before deciding anything.</div></div>
+</section>
+
+<style>
+.fine{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;padding:9px 0;align-items:center}.fine>b{font-size:18px;line-height:1.2}.fine>b small{display:block;font-weight:400}.fine>span{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;white-space:nowrap}.fine i{height:34px;background:var(--brown);flex:none}.fine.top i{background:var(--al)}.fine>p{grid-column:2;margin:0;font-size:16px;color:var(--soft)}
+@media(max-width:620px){.fine{grid-template-columns:1fr}.fine>p{grid-column:1}.fine>span{font-size:17px}}
+.st{display:grid;gap:clamp(22px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
+</style>
+<section id="fines" class="deep">
+<h2>The biggest penalty so far is $8.97 billion</h2>
+<p><span>BNP Paribas pleaded guilty in 2014 to moving more than $8.8 billion through the US for clients in Sudan, Iran and Cuba, and hiding it. That was a sanctions case. The largest for anti-money laundering failures is Binance, which also broke sanctions.</span></p>
+<div id="usd" style="margin-top:26px"></div>
+<p class="s" style="margin-top:10px">Landmark US cases, total penalty including forfeiture, in US dollars. Checked December 2026. Bigger bank penalties exist, but for mortgage mis-selling before the 2008 crash, not financial crime.</p>
+<h2 style="font-size:32px;margin-top:52px">Closer to home</h2>
+<div id="inr" style="margin-top:14px"></div>
+<p class="s" style="margin-top:10px">Selected FIU-IND penalties, in ₹ crore, drawn on their own scale.</p>
+<div class="g" style="--w:300px"><div><h3>UAE</h3>In 2026 the central bank fined one foreign bank's branch AED 200 million, and fined its chief executive and head of compliance personally.</div><div><h3>UK</h3>NatWest was fined £264.8 million in 2021, the first criminal case the regulator brought over money laundering controls.</div></div>
 </section>
 
 <style>
@@ -288,7 +304,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 .ctab{background:#f2f6fc;display:grid;grid-template-columns:1fr 1fr}.ctab button{border:0;border-bottom:4px solid var(--line);border-radius:0;min-height:52px;font-size:17px}.ctab button[aria-pressed=true]{background:none;color:inherit;border-color:var(--key)}
 .cin{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr)}
 .cq{border-right:2px solid var(--line);padding:16px 0}.cq h4,.cm h4{font-size:14px;font-weight:600;color:var(--soft);margin:0 0 8px}.cq h4{padding:0 16px}
-.cq div{padding:10px 16px;border-left:5px solid transparent;border-top:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;line-height:1.35}.cq .now{border-left-color:var(--al);background:var(--sea)}.cq small{grid-column:1/-1}
+.con .cq button{width:100%;padding:10px 16px 10px 11px;border:0;border-left:5px solid transparent;border-top:1px solid var(--line);border-radius:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 8px;line-height:1.35;text-align:left;font-weight:400;color:var(--ink)}.con .cq button:hover{background:#f2f6fc}.con .cq button[aria-pressed=true]{border-left-color:var(--al);background:var(--sea);color:var(--ink)}.cq small{grid-column:1/-1}.con .cq button:focus-visible{outline-offset:-3px}
 .cm{padding:18px 22px 22px}.ch{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-bottom:16px}.ch strong{font-size:22px;line-height:1.2}.tag{background:var(--al);color:light-dark(#fff,#16261f);font-weight:800;font-size:14px;padding:4px 10px;border-radius:4px}.ch span:last-child{margin-left:auto;font-size:14px;color:var(--soft)}
 .duo{width:100%;border-collapse:collapse}.duo th,.duo td{text-align:left;vertical-align:top;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);line-height:1.35}.duo thead th{font-size:14px;font-weight:600;color:var(--soft)}.duo tbody th{font-weight:400;color:var(--soft);width:19%}.duo td{font-weight:600}
 .v{white-space:nowrap}.v::before{content:"";display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;background:var(--c)}.v.s{--c:var(--al)}.v.d{--c:var(--key)}.v.m{--c:var(--hot)}.v{font-size:inherit!important;color:inherit!important}
@@ -296,7 +312,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 .sw{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#101d33;color:#e4ecf9;border-radius:6px;padding:12px 16px;margin-bottom:22px}.sw div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,210px);gap:0 18px;padding:3px 0}.sw code{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere}.sw span{font:14px/1.6 Overpass,"Segoe UI",sans-serif;color:#b4c4de}.sw mark{background:#e0794f;color:#16261f;font-weight:700;padding:1px 4px;border-radius:2px}
 .act{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.act button{flex:1 1 180px;min-height:52px}
 #cout{border-top:4px solid var(--ink);margin-top:18px;padding-top:14px;min-height:112px}#cout h3{font-size:22px}
-@media(max-width:860px){.cin{grid-template-columns:minmax(0,1fr)}.cq{display:none}.cm{padding:16px 14px}.sw{padding:10px 12px;font-size:13px}.sw div{grid-template-columns:minmax(0,1fr)}.sw span{line-height:1.3}.cbar span:last-child,.ch span:last-child{margin-left:0}}
+@media(max-width:860px){.cin{grid-template-columns:minmax(0,1fr)}.cq{border-right:0;border-bottom:2px solid var(--line);padding:12px 0 0}.cm{padding:16px 14px}.sw{padding:10px 12px;font-size:13px}.sw div{grid-template-columns:minmax(0,1fr)}.sw span{line-height:1.3}.cbar span:last-child,.ch span:last-child{margin-left:0}}
 @media(max-width:560px){.duo{font-size:14px}.duo thead{display:none}.duo tr{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.duo tbody th{width:auto;grid-column:1}.duo th,.duo td{border:0;padding:0}.duo .vv{grid-column:2;grid-row:1;text-align:right}.duo td[data-l]::before{content:attr(data-l);display:block;font-weight:400;font-size:13px;color:var(--soft)}}
 </style>
 <section id="alerts" class="deep">
@@ -384,10 +400,10 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 <section id="products" class="deep">
 <h2>The real products behind the boxes</h2>
 <p><span>Banks rarely build all of this themselves. They buy specialist products and connect them. Follow one example: a Coimbatore textile company imports a machine and pays with a <b>letter of credit</b>, a bank's written promise that the supplier will be paid once the goods are shipped.</span></p>
-<ol class="trip"><li style="--d:-12s"><b data-ic="id">Fenergo</b><i>Onboarding</i>Collects the company’s documents and finds out who really owns it</li><li style="--d:-10s"><b data-ic="search">Fircosoft</b><i>Customer screening</i>Checks the company and its owners against the sanctions lists</li><li style="--d:-8s"><b data-ic="data">Temenos</b><i>Core banking</i>Opens the account and keeps the balance</li><li style="--d:-6s"><b data-ic="ship">Eximbills</b><i>Trade finance</i>Issues the letter of credit for the machine</li><li style="--d:-4s"><b data-ic="search">Fircosoft</b><i>Transaction screening</i>Checks the supplier, the banks, the ship and the ports</li><li style="--d:-2s"><b data-ic="send">SAA</b><i>Swift gateway</i>Sends the message to the supplier’s bank</li></ol>
+<ol class="trip"><li style="--d:-12s"><b data-ic="id">Fenergo</b><i>Onboarding</i>Collects the company’s documents and finds out who really owns it</li><li style="--d:-10s"><b data-ic="search">Fircosoft Trust</b><i>Customer screening</i>Checks the company and its owners against the sanctions lists</li><li style="--d:-8s"><b data-ic="data">Temenos</b><i>Core banking</i>Opens the account and keeps the balance</li><li style="--d:-6s"><b data-ic="ship">Eximbills</b><i>Trade finance</i>Issues the letter of credit for the machine</li><li style="--d:-4s"><b data-ic="search">Fircosoft Continuity</b><i>Transaction screening</i>Checks the supplier, the banks, the ship and the ports</li><li style="--d:-2s"><b data-ic="send">SAA</b><i>Swift gateway</i>Sends the message to the supplier’s bank</li></ol>
 <p class="s" style="margin-top:14px">SAA is short for Swift Alliance Access, the bank's doorway to the Swift network.</p>
 <h3 style="margin-top:44px;font-size:26px">Who makes what</h3>
-<div class="parts"><div><b data-ic="id">Onboarding and KYC</b><p><strong>Fenergo</strong></p><small>Also: Pega, NICE Actimize</small></div><div><b data-ic="data">Core banking</b><p><strong>Temenos</strong></p><small>Also: Infosys Finacle and TCS BaNCS (both from India), Oracle FLEXCUBE</small></div><div><b data-ic="ship">Trade finance</b><p><strong>Eximbills, by China Systems</strong></p><small>Also: Finastra, Surecomp, Newgen</small></div><div><b data-ic="swap">Payment hub</b><p><strong>Finastra</strong></p><small>Also: ACI Worldwide, Volante</small></div><div><b data-ic="search">Sanctions screening</b><p><strong>Fircosoft, by LexisNexis Risk Solutions</strong></p><small>Also: Oracle, NICE Actimize, ComplyAdvantage</small></div><div><b data-ic="list">Watchlist data</b><p><strong>Dow Jones</strong></p><small>Also: LSEG World-Check, LexisNexis WorldCompliance</small></div><div><b data-ic="eye">AML monitoring</b><p><strong>NICE Actimize</strong></p><small>Also: SAS, Oracle</small></div><div><b data-ic="send">Swift gateway</b><p><strong>Swift Alliance Access (SAA)</strong></p><small>Also: Alliance Entry, a lighter version</small></div></div>
+<div class="parts"><div><b data-ic="id">Onboarding and KYC</b><p><strong>Fenergo</strong></p><small>Also: Pega, NICE Actimize</small></div><div><b data-ic="data">Core banking</b><p><strong>Temenos</strong></p><small>Also: Infosys Finacle and TCS BaNCS (both from India), Oracle FLEXCUBE</small></div><div><b data-ic="ship">Trade finance</b><p><strong>Eximbills, by China Systems</strong></p><small>Also: Finastra, Surecomp, Newgen</small></div><div><b data-ic="swap">Payment hub</b><p><strong>Montran</strong></p><small>Also: Finastra, ACI Worldwide, Volante</small></div><div><b data-ic="search">Sanctions screening</b><p><strong>Fircosoft Trust</strong> for customers<br><strong>Fircosoft Continuity</strong> for payments</p><small>Both by LexisNexis Risk Solutions. Also: Oracle, NICE Actimize, ComplyAdvantage</small></div><div><b data-ic="list">Watchlist data</b><p><strong>Dow Jones</strong></p><small>Also: LSEG World-Check, LexisNexis WorldCompliance</small></div><div><b data-ic="eye">AML monitoring</b><p><strong>NICE Actimize</strong></p><small>Also: SAS, Oracle</small></div><div><b data-ic="send">Swift gateway</b><p><strong>Swift Alliance Access (SAA)</strong></p><small>Also: Alliance Entry, a lighter version</small></div></div>
 <p class="s" style="margin-top:14px">Well-known examples, not recommendations or a list of what any one bank uses. Many vendors cover more than one box.</p>
 </section>
 
@@ -477,24 +493,8 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 </div>
 </section>
 
-<style>
-.fine{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:4px 18px;padding:9px 0;align-items:center}.fine>b{font-size:18px;line-height:1.2}.fine>b small{display:block;font-weight:400}.fine>span{display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;white-space:nowrap}.fine i{height:34px;background:var(--brown);flex:none}.fine.top i{background:var(--al)}.fine>p{grid-column:2;margin:0;font-size:16px;color:var(--soft)}
-@media(max-width:620px){.fine{grid-template-columns:1fr}.fine>p{grid-column:1}.fine>span{font-size:17px}}
-.st{display:grid;gap:clamp(22px,3vw,40px);grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));margin-top:20px}
-</style>
-<section id="fines">
-<h2>The biggest penalty so far is $8.97 billion</h2>
-<p><span>BNP Paribas pleaded guilty in 2014 to moving more than $8.8 billion through the US for clients in Sudan, Iran and Cuba, and hiding it. That was a sanctions case. The largest for anti-money laundering failures is Binance, which also broke sanctions.</span></p>
-<div id="usd" style="margin-top:26px"></div>
-<p class="s" style="margin-top:10px">Landmark US cases, total penalty including forfeiture, in US dollars. Checked December 2026. Bigger bank penalties exist, but for mortgage mis-selling before the 2008 crash, not financial crime.</p>
-<h2 style="font-size:32px;margin-top:52px">Closer to home</h2>
-<div id="inr" style="margin-top:14px"></div>
-<p class="s" style="margin-top:10px">Selected FIU-IND penalties, in ₹ crore, drawn on their own scale.</p>
-<div class="g" style="--w:300px"><div><h3>UAE</h3>In 2026 the central bank fined one foreign bank's branch AED 200 million, and fined its chief executive and head of compliance personally.</div><div><h3>UK</h3>NatWest was fined £264.8 million in 2021, the first criminal case the regulator brought over money laundering controls.</div></div>
-</section>
-
 <section id="lessons" class="sea">
-<h2>Most of these failures were ordinary ones</h2>
+<h2>Most big fines come from ordinary failures</h2>
 <div class="st">
 <div><h3 data-ic="list">The data was incomplete</h3>Starling's system had checked customers against only a fraction of the sanctions list since 2017. It was found in 2023.</div>
 <div><h3 data-ic="eye">The system wasn't watching</h3>TD Bank left 92% of its transactions, about $18.3 trillion, outside automatic monitoring for six years.</div>
@@ -521,6 +521,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}
 section h2,section h3,section p{text-align:center;margin-inline:auto}
 section>p>span,.nine p span{margin-inline:auto;text-wrap:balance}
 #top h1,#top p{text-align:center;margin-inline:auto}
+@media(min-width:1100px) and (max-width:1450px){nav{padding-inline:8px;gap:0}nav a{font-size:14px;padding-inline:5px}}
 nav a:first-child{margin-left:auto}nav a:last-child{margin-right:auto}
 section h3[data-ic]{justify-content:center}section>.row{justify-content:center}
 .g>div,.quad>div,.parts>div,.chain li,.trip li,.live>a,.st>div,.tl li,.out,#asteps{text-align:center}
@@ -591,35 +592,48 @@ const pay=i=>{let hold=0;const[,f,why]=PAY[i],w=i===4;
  $('pout').innerHTML=`<h3>${hold?'Payment held':w?'Released, and that is the problem':'Payment released'}</h3><p>${why}</p>`;
  document.querySelectorAll('#pbtn button').forEach((b,j)=>b.setAttribute('aria-pressed',j===i))};
 $('pbtn').onclick=e=>{const b=e.target.closest('button');if(b)pay(+b.dataset.i)};pay(2);
-// ---- operator screen
-const CS=[
-{id:'C-1042',q:[['Isabel Reyes','new customer'],['Edmond Hardcastle','new customer'],['Victor Dragomiroff','nightly recheck'],['North Gate Marine Trading','new customer']],who:'Isabel Reyes',st:'Account on hold',info:'New customer, branch in Coimbatore',l:['Customer','Sanctions list entry'],
-rows:[['Name','Isabel Reyes','Isabel Cordova Reyes','s','Similar'],['Date of birth','14 Mar 2005','2 Sep 1959','d','Different'],['Nationality','Indian','Spanish','d','Different'],['Occupation','Student','Arms broker','d','Different'],['ID document','Aadhaar checked','Passport only','d','Different']],
-out:[['Right decision: a false match','Only the name is similar. She is about 45 years younger, from another country, with a different document. You write down the reason, and her account opens.'],
-['Safe, but not needed','A second reviewer will look and close it. Meanwhile an honest student waits, and the queue grows.'],
-['You already have enough','Date of birth, nationality and document all differ. Asking for more only delays her.']]},
-{id:'P-7731',q:[['Silver Heron','payment, USD 48,200'],['Heron Silver Jewellery','payment, USD 2,150'],['Northgate Marin Trading','payment, USD 19,000'],['Edmund Harcastel','payment, USD 640']],who:'Silver Heron',st:'Payment on hold',info:'Outgoing payment, must be decided today',l:['Payment message','Sanctions list entry'],
+// ---- operator screen: rows are [field, ours, list entry, s=same m=missing d=different, result]; out follows the three buttons
+const DESK=[{l:['Customer','Sanctions list entry'],st:'Account on hold',a:[
+{n:'Isabel Reyes',t:'new customer',id:'C-1042',info:'New customer, branch in Coimbatore',rows:[['Name','Isabel Reyes','Isabel Cordova Reyes','s','Similar'],['Date of birth','14 Mar 2005','2 Sep 1959','d','Different'],['Nationality','Indian','Spanish','d','Different'],['Occupation','Student','Arms broker','d','Different'],['ID document','Aadhaar checked','Passport only','d','Different']],
+out:[['Right decision: a false match','Only the name is similar. She is about 45 years younger, from another country, with a different document. You write down the reason, and her account opens.'],['Safe, but not needed','A second reviewer will look and close it. Meanwhile an honest student waits, and the queue grows.'],['You already have enough','Date of birth, nationality and document all differ. Asking for more only delays her.']]},
+{n:'Edmond Hardcastle',t:'new customer',id:'C-1043',info:'New customer, applied online',rows:[['Name','Edmond Hardcastle','Edmund Harcastle','s','Similar'],['Date of birth','12 Jun 1961','1961, no day or month','m','Possible'],['Nationality','British','British','s','Same'],['Occupation','Retired','Company director','m','Unclear'],['ID document','Not uploaded yet','Passport number listed','m','Missing']],
+out:[['Too early to release','The year and the nationality fit, and you have not seen his passport. If he is the listed man, the bank has just opened an account for him.'],['Safe, but incomplete','The reviewer will ask the first question you could have asked: where is his passport?'],['Right decision: ask first','The account stays on hold until his passport arrives. If the number differs from the list, you release him. If it is the same, you pass it up.']]},
+{n:'Victor Dragomiroff',t:'nightly recheck',id:'C-1044',info:'Customer since 2024, found overnight',rows:[['Name','Victor Dragomiroff','Viktor Dragomirov','s','Similar'],['Date of birth','3 May 1968','3 May 1968','s','Same'],['Nationality','Bulgarian','Bulgarian','s','Same'],['Occupation','Metals trader','Metals trader','s','Same'],['Passport','Ends in 4471','Ends in 4471','s','Same']],
+out:[['Serious mistake','Only the spelling differs. Everything else is the same man. Releasing him would break sanctions law.'],['Right decision: pass it up','It is the same man, with his name spelled another way. He was fine when he joined, then he was added to the list. The second reviewer confirms, the account is frozen and the authorities are told.'],['Nothing left to ask','Even the passport number matches. Asking him could also warn him that he has been found.']]},
+{n:'North Gate Marine Trading',t:'new customer',id:'C-1045',info:'New business customer, Chennai',rows:[['Name','North Gate Marine Trading','Northgate Marine Trading Ltd','s','Same'],['Registered in','Chennai, India','Limassol, Cyprus','d','Different'],['Company number','Checked, Indian register','Cyprus register','d','Different'],['Owners','Two sisters, both checked','Listed ship owner','d','Different'],['Business','Boat repairs','Ship leasing','d','Different']],
+out:[['Right decision: a false match','A score of 100 only means the names are the same. The country, company number, owners and business are all different. Write down the reason and release.'],['Safe, but not needed','The register and the owners are already checked. A second reviewer would reach the same answer later.'],['You already have enough','The company number and the owners settle it. There is nothing more to ask.']]}]},
+{l:['Payment message','Sanctions list entry'],st:'Payment on hold',a:[
+{n:'Silver Heron',t:'payment, USD 48,200',id:'P-7731',info:'Outgoing payment, must be decided today',m:{ref:'NCE270106007',amt:'48200',from:['Noyyal Cotton Exports','Coimbatore','India','IN'],to:['Baltic Grain Services','Gdynia','Poland','PL'],txt:'Freight per vessel\n[Silver Heron] voyage 12'},
 rows:[['Name','Silver Heron','MV Silver Heron','s','Same'],['Type','Vessel, in the free text','Vessel','s','Same'],['Goods or cargo','Freight, voyage 12','Banned cargo','m','Unclear'],['Ship number (IMO)','Not in the message','On the list entry','m','Missing'],['Sender and receiver','Two ordinary companies','No link known','d','No match']],
-out:[['Dangerous: the money has left','The name is the same and it is a ship. Without the ship number, nobody can say it is a different one. The bank may have just paid for a banned voyage.'],
-['Right decision: pass it up','The payment stays frozen on the spot. A second reviewer confirms the ship, the bank blocks the payment and reports it to the authorities.'],
-['Also right: ask first','The payment stays on hold while the bank asks for the ship number. Same number as the list: block and report. A different ship: release it.']]}];
-const MSG=[['Old style: MT103',[[':20:NCE270106007','Reference of this payment'],[':23B:CRED','A normal customer payment'],[':32A:270106USD48200,00','Date, currency, amount'],[':50K:/000111222333\nNOYYAL COTTON EXPORTS\nCOIMBATORE, INDIA','Who is paying'],[':52D:EXAMPLE BANK INDIA','Their bank'],[':59:/000444555666\nBALTIC GRAIN SERVICES\nGDYNIA, POLAND','Who gets paid'],[':70:FREIGHT PER VESSEL\n[SILVER HERON] VOYAGE 12','What it is for: the match is here'],[':71A:SHA','Fees are shared']]],
-['Today: ISO 20022',[['<MsgId>NCE270106007</MsgId>','Reference of this payment'],['<IntrBkSttlmAmt Ccy="USD">48200.00</IntrBkSttlmAmt>','Currency and amount'],['<IntrBkSttlmDt>2027-01-06</IntrBkSttlmDt>','Date'],['<Dbtr>\n  <Nm>Noyyal Cotton Exports</Nm>\n  <TwnNm>Coimbatore</TwnNm> <Ctry>IN</Ctry>\n</Dbtr>','Who is paying'],['<Cdtr>\n  <Nm>Baltic Grain Services</Nm>\n  <TwnNm>Gdynia</TwnNm> <Ctry>PL</Ctry>\n</Cdtr>','Who gets paid'],['<RmtInf>\n  <Ustrd>Freight per vessel [Silver Heron] voyage 12</Ustrd>\n</RmtInf>','What it is for: the match is here']]]];
-let ck=0,cf=0;
-const msg=()=>{$('cmsg').innerHTML=ck?`<h4>The Swift message</h4><div class="mt">${MSG.map((m,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===cf}">${m[0]}</button>`).join('')}</div><div class="sw">${MSG[cf][1].map(([c,t])=>`<div><code>${esc(c).replace('[','<mark>').replace(']','</mark>')}</code><span>${t}</span></div>`).join('')}</div>${cf?'<p class="s">Shortened. Banks moved cross-border payments to this format in November 2025.</p>':'<p class="s">Shortened. Compact, and still a good way to learn how a payment message works.</p>'}`:''};
-const desk=k=>{ck=k;const a=CS[k];document.querySelectorAll('#ctab button').forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
- const sc=best(a.who)[0].s;
- $('cq').innerHTML='<h4>Waiting: '+a.q.length+' alerts</h4>'+a.q.map(([n,t],i)=>`<div class="${i?'':'now'}"><b>${esc(n)}</b><b>${best(n)[0].s}</b><small>${t}</small></div>`).join('');
- $('ch').innerHTML=`<strong>${esc(a.who)}</strong><span class="tag">${a.st}</span><span>Score <b>${sc}</b> of 100</span><span>Alert ${a.id}. ${a.info}</span>`;
- msg();
- $('duo').innerHTML=`<thead><tr><th></th><th>${a.l[0]}</th><th>${a.l[1]}</th><th>Result</th></tr></thead><tbody>`+a.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td data-l="${a.l[0]}">${r[1]}</td><td data-l="${a.l[1]}">${r[2]}</td><td class="vv"><span class="v ${r[3]}">${r[4]}</span></td></tr>`).join('')+'</tbody>';
- $('act').innerHTML=['False match: release','Possible real match: pass it up','Ask for more information'].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
- $('cout').innerHTML='<h3>What would you do?</h3><p>Choose one of the three buttons.</p>'};
-$('ctab').onclick=e=>{const b=e.target.closest('button');if(b)desk(+b.dataset.k)};
+out:[['Dangerous: the money has left','The name is the same and it is a ship. Without the ship number, nobody can say it is a different one. The bank may have just paid for a banned voyage.'],['Right decision: pass it up','The payment stays frozen on the spot. A second reviewer confirms the ship, the bank blocks the payment and reports it to the authorities.'],['Also right: ask first','The payment stays on hold while the bank asks for the ship number. Same number as the list: block and report. A different ship: release it.']]},
+{n:'Heron Silver Jewellery',t:'payment, USD 2,150',id:'P-7732',info:'Outgoing payment, must be decided today',m:{ref:'HSJ270106002',amt:'2150',from:['[Heron Silver Jewellery]','Coimbatore','India','IN'],to:['Lindqvist Gifts AB','Malmo','Sweden','SE'],txt:'Order 771 earrings'},
+rows:[['Name','Heron Silver Jewellery','MV Silver Heron','m','Same words'],['Type','Company, the sender','Vessel','d','Different'],['Goods or cargo','Earrings','Banned cargo','d','Different'],['Location','Shop in Coimbatore','A ship at sea','d','Different'],['Receiver','Gift shop in Sweden','No link known','d','No match']],
+out:[['Right decision: a false match','A jeweller is not a ship. The engine only saw the words Heron and Silver. You release the payment and note the reason.'],['Safe, but not needed','A second reviewer would close it in seconds. Multiply that by thousands of alerts a day, and the team falls behind.'],['You already have enough','The message shows a jewellery shop sending earrings. No answer from the customer would change that.']]},
+{n:'Northgate Marin Trading',t:'payment, USD 19,000',id:'P-7733',info:'Outgoing payment, must be decided today',m:{ref:'NCE270106011',amt:'19000',from:['Noyyal Cotton Exports','Coimbatore','India','IN'],to:['[Northgate Marin Trading]','Limassol','Cyprus','CY'],txt:'Services March'},
+rows:[['Name','Northgate Marin Trading','Northgate Marine Trading Ltd','s','One letter off'],['Type','Company, the receiver','Company','s','Same'],['City','Limassol','Limassol','s','Same'],['Country','Cyprus','Cyprus','s','Same'],['Reason for payment','Services March','Ship leasing','m','Vague']],
+out:[['Dangerous: the money has left','One missing letter was enough to fool you. The city, the country and the type all fit the listed company.'],['Right decision: pass it up','A missing letter can be a typing mistake, or a trick to slip past the engine. Everything else fits. The second reviewer blocks the payment and it is reported.'],['Not enough on its own','You can ask what the services were, but the name, city and country already fit. This needs a second reviewer now.']]},
+{n:'Edmund Harcastel',t:'payment, USD 640',id:'P-7734',info:'Outgoing payment, must be decided today',m:{ref:'PNR270106001',amt:'640',from:['Priya Nair','Coimbatore','India','IN'],to:['[Edmund Harcastel]','Leeds','United Kingdom','GB'],txt:'Birthday gift'},
+rows:[['Name','Edmund Harcastel','Edmund Harcastle','s','Similar'],['Type','Person, the receiver','Person','s','Same'],['Country','United Kingdom','British','s','Fits'],['Date of birth','Not in the message','1961','m','Missing'],['Reason for payment','Birthday gift','No link known','m','Unclear']],
+out:[['Too early to release','A small amount does not make it safe. Sanctions have no minimum. You do not yet know who he is.'],['Safe, but incomplete','The payment stays on hold, but the reviewer will need his date of birth before deciding anything.'],['Right decision: ask first','This message has no date of birth, so the bank asks for it. If he was born in another year, you release it. If it fits, you pass it up.']]}]}];
+const FMT=['Old style: MT103','Today: ISO 20022'];
+let ck=0,cf=0;const ci=[0,0],done=[{},{}],now=()=>DESK[ck].a[ci[ck]];
+const lines=m=>{const U=x=>x.toUpperCase(),hit=(t,x)=>t+(x.includes('[')?': the match is here':''),x=([n,c,,k],g)=>`<${g}>\n  <Nm>${n}</Nm>\n  <TwnNm>${c}</TwnNm> <Ctry>${k}</Ctry>\n</${g}>`;
+ return cf?[[`<MsgId>${m.ref}</MsgId>`,'Reference of this payment'],[`<IntrBkSttlmAmt Ccy="USD">${m.amt}.00</IntrBkSttlmAmt>`,'Currency and amount'],['<IntrBkSttlmDt>2027-01-06</IntrBkSttlmDt>','Date'],[x(m.from,'Dbtr'),hit('Who is paying',m.from[0])],[x(m.to,'Cdtr'),hit('Who gets paid',m.to[0])],[`<RmtInf>\n  <Ustrd>${m.txt.replace('\n',' ')}</Ustrd>\n</RmtInf>`,hit('What it is for',m.txt)]]
+ :[[':20:'+m.ref,'Reference of this payment'],[':23B:CRED','A normal customer payment'],[`:32A:270106USD${m.amt},00`,'Date, currency, amount'],[U(`:50K:/000111222333\n${m.from[0]}\n${m.from[1]}, ${m.from[2]}`),hit('Who is paying',m.from[0])],[':52D:EXAMPLE BANK INDIA','Their bank'],[U(`:59:/000444555666\n${m.to[0]}\n${m.to[1]}, ${m.to[2]}`),hit('Who gets paid',m.to[0])],[':70:'+U(m.txt),hit('What it is for',m.txt)],[':71A:SHA','Fees are shared']]};
+const msg=()=>{const m=now().m;$('cmsg').innerHTML=m?`<h4>The Swift message</h4><div class="mt">${FMT.map((t,i)=>`<button type="button" data-f="${i}" aria-pressed="${i===cf}">${t}</button>`).join('')}</div><div class="sw">${lines(m).map(([c,t])=>`<div><code>${esc(c).replace('[','<mark>').replace(']','</mark>')}</code><span>${t}</span></div>`).join('')}</div><p class="s">${cf?'Shortened. Banks moved cross-border payments to this format in November 2025.':'Shortened. Compact, and still a good way to learn how a payment message works.'}</p>`:''};
+const queue=()=>{const D=DESK[ck],left=D.a.length-Object.keys(done[ck]).length;
+ $('cq').innerHTML=`<h4>${left?'Waiting: '+left+(left>1?' alerts':' alert'):'All alerts decided'}</h4>`+D.a.map((a,i)=>{const d=done[ck][i];return`<button type="button" data-i="${i}" aria-pressed="${i===ci[ck]}"><b>${esc(a.n)}</b><b>${best(a.n)[0].s}</b><small>${d==null?a.t:'✓ '+['Released','Passed up','Asked for more'][d]}</small></button>`}).join('')};
+const result=()=>{const d=done[ck][ci[ck]],o=d==null?['What would you do?','Choose one of the three buttons.']:now().out[d];document.querySelectorAll('#act button').forEach((b,i)=>b.setAttribute('aria-pressed',i===d));$('cout').innerHTML=`<h3>${o[0]}</h3><p>${o[1]}</p>`};
+const desk=()=>{const D=DESK[ck],a=now();document.querySelectorAll('#ctab button').forEach((b,i)=>b.setAttribute('aria-pressed',i===ck));
+ queue();$('ch').innerHTML=`<strong>${esc(a.n)}</strong><span class="tag">${D.st}</span><span>Score <b>${best(a.n)[0].s}</b> of 100</span><span>Alert ${a.id}. ${a.info}</span>`;msg();
+ $('duo').innerHTML=`<thead><tr><th></th><th>${D.l[0]}</th><th>${D.l[1]}</th><th>Result</th></tr></thead><tbody>`+a.rows.map(r=>`<tr><th scope="row">${r[0]}</th><td data-l="${D.l[0]}">${r[1]}</td><td data-l="${D.l[1]}">${r[2]}</td><td class="vv"><span class="v ${r[3]}">${r[4]}</span></td></tr>`).join('')+'</tbody>';
+ result()};
+$('act').innerHTML=['False match: release','Possible real match: pass it up','Ask for more information'].map((t,i)=>`<button type="button" data-i="${i}">${t}</button>`).join('');
+$('ctab').onclick=e=>{const b=e.target.closest('button');if(b){ck=+b.dataset.k;desk()}};
+$('cq').onclick=e=>{const b=e.target.closest('button');if(b){ci[ck]=+b.dataset.i;desk();$('cq').querySelector(`[data-i="${ci[ck]}"]`).focus({preventScroll:true})}};
 $('cmsg').onclick=e=>{const b=e.target.closest('button');if(b){cf=+b.dataset.f;msg();$('cmsg').querySelector(`[data-f="${cf}"]`).focus()}};
-const pick=b=>{const o=CS[ck].out[b.dataset.i];document.querySelectorAll('#act button').forEach(x=>x.setAttribute('aria-pressed',x===b));$('cout').innerHTML=`<h3>${o[0]}</h3><p>${o[1]}</p>`};
-$('act').onclick=e=>{const b=e.target.closest('button');if(b)pick(b)};
-desk(0);
+$('act').onclick=e=>{const b=e.target.closest('button');if(b){done[ck][ci[ck]]=+b.dataset.i;queue();result()}};
+desk();
 // ---- monitoring lab
 const TX=[[3,'Tutoring fees',6000],[4,'Groceries',-850],[5,'Transfer from an unknown person',95000],[5,'Crypto exchange',-90000],[6,'Hostel fees',-12000],[7,'Transfer from another unknown person',98000],[7,'Crypto exchange',-93000],[9,'Music streaming',-119],[10,'Cash paid in, branch A',49000],[10,'Cash paid in, branch B',49500],[10,'Cash paid in, branch C',48500],[11,'Transfer overseas',-141000]];
 const R=[
